@@ -1,0 +1,1345 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.6.33">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<meta name="author" content="Daniel Jeffares">
+<meta name="dcterms.date" content="2026-12-06">
+<title>BIO00056I Workshop: Linkage, LD, and Polygenic Evolution – BIO00056I</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-6fbc3b7d0ac83ab8a043646d6c6d94a5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-6f9ef9b5a12f5b8ef14302403eafb8d0.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script><script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script><script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script><link rel="stylesheet" href="styles.css">
+</head>
+<body class="nav-fixed">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top"><nav class="navbar navbar-expand-lg " data-bs-theme="dark"><div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">BIO00056I</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+<li class="nav-item">
+    <a class="nav-link" href="./index.html"> 
+<span class="menu-text">BIO00056I</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./workshop5.html"> 
+<span class="menu-text">workshop 5</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./workshop6.html"> 
+<span class="menu-text">workshop 6</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./workshop7.html"> 
+<span class="menu-text">workshop 7</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./workshop9.html"> 
+<span class="menu-text">workshop 9</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./worksheet10.html"> 
+<span class="menu-text">worksheet 10</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./worksheet11.html"> 
+<span class="menu-text">worksheet 11</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./worksheet12.html"> 
+<span class="menu-text">worksheet 12</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./module-summary"> 
+<span class="menu-text">module summary</span></a>
+  </li>  
+</ul>
+</div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav></header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active"><h2 id="toc-title">On this page</h2>
+   
+  <ul class="collapse">
+<li><a href="#learning-objectives" id="toc-learning-objectives" class="nav-link active" data-scroll-target="#learning-objectives"><span class="header-section-number">1</span> Learning objectives</a></li>
+  <li>
+<a href="#part-1-understanding-linkage-and-linkage-disequilibrium" id="toc-part-1-understanding-linkage-and-linkage-disequilibrium" class="nav-link" data-scroll-target="#part-1-understanding-linkage-and-linkage-disequilibrium"><span class="header-section-number">2</span> Part 1: Understanding Linkage and Linkage Disequilibrium</a>
+  <ul class="collapse">
+<li><a href="#concepts-from-the-lectures" id="toc-concepts-from-the-lectures" class="nav-link" data-scroll-target="#concepts-from-the-lectures"><span class="header-section-number">2.1</span> Concepts from the lectures</a></li>
+  <li><a href="#simulating-ld-in-r-ldsim" id="toc-simulating-ld-in-r-ldsim" class="nav-link" data-scroll-target="#simulating-ld-in-r-ldsim"><span class="header-section-number">2.2</span> Simulating LD in R (<code>LDsim</code>)</a></li>
+  </ul>
+</li>
+  <li>
+<a href="#part-2-selection-on-traits-with-small-effect-sizes" id="toc-part-2-selection-on-traits-with-small-effect-sizes" class="nav-link" data-scroll-target="#part-2-selection-on-traits-with-small-effect-sizes"><span class="header-section-number">3</span> Part 2: Selection on Traits with Small Effect Sizes</a>
+  <ul class="collapse">
+<li><a href="#polygenic-architecture-and-evolution" id="toc-polygenic-architecture-and-evolution" class="nav-link" data-scroll-target="#polygenic-architecture-and-evolution"><span class="header-section-number">3.1</span> Polygenic Architecture and Evolution</a></li>
+  <li><a href="#empirical-case-study-variant-effect-sizes-in-nature" id="toc-empirical-case-study-variant-effect-sizes-in-nature" class="nav-link" data-scroll-target="#empirical-case-study-variant-effect-sizes-in-nature"><span class="header-section-number">3.2</span> Empirical Case Study: Variant Effect Sizes in Nature</a></li>
+  </ul>
+</li>
+  <li><a href="#summary-key-takeaways" id="toc-summary-key-takeaways" class="nav-link" data-scroll-target="#summary-key-takeaways"><span class="header-section-number">4</span> Summary: Key Takeaways</a></li>
+  <li>
+<a href="#after-the-workshop-exam-style-questions" id="toc-after-the-workshop-exam-style-questions" class="nav-link" data-scroll-target="#after-the-workshop-exam-style-questions"><span class="header-section-number">5</span> After the workshop: Exam-style questions</a>
+  <ul class="collapse">
+<li><a href="#question-1-10-points-recombination-and-haplotype-shuffling" id="toc-question-1-10-points-recombination-and-haplotype-shuffling" class="nav-link" data-scroll-target="#question-1-10-points-recombination-and-haplotype-shuffling"><span class="header-section-number">5.1</span> Question 1 (10 points): Recombination and haplotype shuffling</a></li>
+  <li><a href="#question-2-10-points-recombination-and-linkage-disequilibrium-decay" id="toc-question-2-10-points-recombination-and-linkage-disequilibrium-decay" class="nav-link" data-scroll-target="#question-2-10-points-recombination-and-linkage-disequilibrium-decay"><span class="header-section-number">5.2</span> Question 2 (10 points): Recombination and linkage disequilibrium decay</a></li>
+  <li><a href="#question-3-10-points-population-size-n_e-and-genetic-drift-on-ld" id="toc-question-3-10-points-population-size-n_e-and-genetic-drift-on-ld" class="nav-link" data-scroll-target="#question-3-10-points-population-size-n_e-and-genetic-drift-on-ld"><span class="header-section-number">5.3</span> Question 3 (10 points): Population size (<span class="math inline">\(N_e\)</span>) and genetic drift on LD</a></li>
+  <li><a href="#question-4-10-points-polygenic-traits-and-neutral-theory" id="toc-question-4-10-points-polygenic-traits-and-neutral-theory" class="nav-link" data-scroll-target="#question-4-10-points-polygenic-traits-and-neutral-theory"><span class="header-section-number">5.4</span> Question 4 (10 points): Polygenic traits and Neutral Theory</a></li>
+  <li><a href="#question-5-10-points-linked-variants-and-evolutionary-trade-offs" id="toc-question-5-10-points-linked-variants-and-evolutionary-trade-offs" class="nav-link" data-scroll-target="#question-5-10-points-linked-variants-and-evolutionary-trade-offs"><span class="header-section-number">5.5</span> Question 5 (10 points): Linked variants and evolutionary trade-offs</a></li>
+  </ul>
+</li>
+  </ul><div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="workshop_9_linkage_ld_and_polygenic_evolution.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block default"><div class="quarto-title">
+<div class="quarto-title-block"><div><h1 class="title">BIO00056I Workshop: Linkage, LD, and Polygenic Evolution</h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Daniel Jeffares </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">December 6, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header><section id="learning-objectives" class="level1" data-number="1"><h1 data-number="1">
+<span class="header-section-number">1</span> Learning objectives</h1>
+<ol type="1">
+<li>Distinguish between physical linkage and linkage disequilibrium (LD), and understand how evolutionary forces shape LD decay.</li>
+<li>Understand the genetic architecture of quantitative traits (many loci of small effect) and how this alters our perspective on adaptation and selective sweeps.</li>
+<li>Explore how haplotypes and linkage create evolutionary constraints or trade-offs when selection acts on multiple traits simultaneously.</li>
+</ol>
+<hr></section><section id="part-1-understanding-linkage-and-linkage-disequilibrium" class="level1" data-number="2"><h1 data-number="2">
+<span class="header-section-number">2</span> Part 1: Understanding Linkage and Linkage Disequilibrium</h1>
+<section id="concepts-from-the-lectures" class="level2" data-number="2.1"><h2 data-number="2.1" class="anchored" data-anchor-id="concepts-from-the-lectures">
+<span class="header-section-number">2.1</span> Concepts from the lectures</h2>
+<p>Before running the simulation, let’s recap two closely related concepts that are fundamental to population genomics and evolutionary genetics:</p>
+<ul>
+<li>
+<strong>Physical Linkage</strong> refers to the physical co-localization of two or more loci on the same chromosome. Loci that sit close together physically are less likely to be separated by crossing over during meiosis.</li>
+<li>
+<strong>Linkage Disequilibrium (LD)</strong> is a population-level statistical measure: the non-random association of alleles at different loci across a population. Two loci are in LD when certain combinations of alleles (haplotypes) occur more or less frequently than expected by chance given their individual allele frequencies.</li>
+</ul>
+<p>While physical linkage often causes LD, the two are not identical—loci on <em>different</em> chromosomes can transiently be in LD (for example, right after two distinct populations mix), and loci on the <em>same</em> chromosome can reach linkage equilibrium if enough generations of recombination pass.</p>
+<section id="ld-decay-and-the-forces-governing-it" class="level3" data-number="2.1.1"><h3 data-number="2.1.1" class="anchored" data-anchor-id="ld-decay-and-the-forces-governing-it">
+<span class="header-section-number">2.1.1</span> LD Decay and the Forces Governing It</h3>
+<p>Over time, meiotic recombination shuffles alleles between homologous chromosomes, breaking down parental haplotypes and causing <strong>LD decay</strong> toward zero. However, the speed and pattern of LD decay across a genome depend on several evolutionary and demographic factors:</p>
+<ul>
+<li>
+<strong>Recombination rate (<span class="math inline">\(r\)</span>):</strong> Higher recombination rates break down allele associations rapidly; low recombination regions (such as inversions or centromeres) preserve long haplotypes.</li>
+<li>
+<strong>Effective population size (<span class="math inline">\(N_e\)</span>):</strong> In small populations, random <strong>genetic drift</strong> generates sampling noise that creates new, random allele associations, keeping LD artificially elevated and erratic compared to large populations.</li>
+<li>
+<strong>Mating system:</strong> Self-fertilizing or predominantly asexual species have far lower effective recombination than obligate outcrossers, leading to extensive, genome-wide LD.</li>
+<li>
+<strong>Natural selection:</strong> During a <strong>selective sweep</strong>, positive selection drives a beneficial mutation to high frequency so quickly that adjacent neutral variants hitchhike along with it, creating a localized region of elevated LD and Extended Haplotype Homozygosity (EHH).</li>
+<li>
+<strong>Population structure &amp; admixture:</strong> Mixing between genetically differentiated subpopulations creates statistical LD across the genome until random mating and recombination break those associations down.</li>
+</ul>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Key Glossary
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>
+<strong>Haplotype:</strong> A set of genetic variants along a single chromosome that tend to be inherited together.</li>
+<li>
+<strong>Linkage Disequilibrium (LD):</strong> Non-random association of alleles at two or more loci in a population.</li>
+<li>
+<strong>Selective sweep:</strong> Rapid increase in frequency of a beneficial allele, reducing nearby genetic variation and increasing local LD via genetic hitchhiking.</li>
+<li>
+<strong>Polygenic trait:</strong> A quantitative phenotype influenced by genetic variation across many loci, each typically contributing a small effect.</li>
+</ul>
+</div>
+</div>
+</section></section><section id="simulating-ld-in-r-ldsim" class="level2" data-number="2.2"><h2 data-number="2.2" class="anchored" data-anchor-id="simulating-ld-in-r-ldsim">
+<span class="header-section-number">2.2</span> Simulating LD in R (<code>LDsim</code>)</h2>
+<p>To see how recombination rate and population size govern haplotype shuffling and LD decay in real time, we will use an interactive Shiny app called <code>LDsim</code>.</p>
+<p>In RStudio, run the following code to install the required packages into a personal library and launch <code>LDsim</code>:</p>
+<div class="cell">
+<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># 1. Create a writable personal library folder and add it to R's library search path</span></span>
+<span><span class="va">user_lib</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/path.expand.html">path.expand</a></span><span class="op">(</span><span class="st">"~/R_libs"</span><span class="op">)</span></span>
+<span><span class="kw">if</span> <span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/files2.html">dir.exists</a></span><span class="op">(</span><span class="va">user_lib</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/files2.html">dir.create</a></span><span class="op">(</span><span class="va">user_lib</span>, recursive <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/libPaths.html">.libPaths</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">user_lib</span>, <span class="fu"><a href="https://rdrr.io/r/base/libPaths.html">.libPaths</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># 2. Install any missing packages into that writable folder</span></span>
+<span><span class="va">pkgs</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"plyr"</span>, <span class="st">"ggplot2"</span>, <span class="st">"shiny"</span>, <span class="st">"cowplot"</span>, <span class="st">"reshape"</span><span class="op">)</span></span>
+<span><span class="va">dl_pkgs</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/subset.html">subset</a></span><span class="op">(</span><span class="va">pkgs</span>, <span class="op">!</span><span class="va">pkgs</span> <span class="op"><a href="https://rdrr.io/r/base/match.html">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/colnames.html">rownames</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/utils/installed.packages.html">installed.packages</a></span><span class="op">(</span>lib.loc <span class="op">=</span> <span class="va">user_lib</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/length.html">length</a></span><span class="op">(</span><span class="va">dl_pkgs</span><span class="op">)</span> <span class="op">!=</span> <span class="fl">0</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html">install.packages</a></span><span class="op">(</span><span class="va">dl_pkgs</span>, lib <span class="op">=</span> <span class="va">user_lib</span>, repos <span class="op">=</span> <span class="st">"https://cloud.r-project.org"</span><span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span></span>
+<span><span class="co"># 3. Load shiny from the writable folder and launch LDsim</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://shiny.posit.co/">shiny</a></span>, lib.loc <span class="op">=</span> <span class="va">user_lib</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/pkg/shiny/man/runUrl.html">runGitHub</a></span><span class="op">(</span>username <span class="op">=</span> <span class="st">"cjbattey"</span>, repo <span class="op">=</span> <span class="st">"LDsim"</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Tasks in <code>LDsim</code>
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>As you explore the app tabs, test the following scenarios (you will answer formal questions on these at the end of the workshop):</p>
+<ol type="1">
+<li>
+<strong>Chromosomes tab:</strong> Compare a low recombination rate (<span class="math inline">\(r = 0.05\)</span>) against a high recombination rate (<span class="math inline">\(r = 0.45\)</span>) over several generations. Watch how quickly parental haplotypes (<span class="math inline">\(AB\)</span> and <span class="math inline">\(ab\)</span>) break down into recombinant haplotypes (<span class="math inline">\(Ab\)</span> and <span class="math inline">\(aB\)</span>).</li>
+<li>
+<strong>Frequency tables tab:</strong> Observe how the linkage disequilibrium statistic (<span class="math inline">\(D\)</span>) decays across generations under high vs.&nbsp;low recombination, while single-locus allele frequencies remain unchanged.</li>
+<li>
+<strong>Change Over Time tab:</strong> Set generations to maximum and compare LD decay curves at maximum population size (<span class="math inline">\(N\)</span>) versus very small population sizes. Notice how genetic drift causes simulated LD to deviate from deterministic expectations.</li>
+</ol>
+</div>
+</div>
+<div style="page-break-after: always;"></div>
+</section></section><section id="part-2-selection-on-traits-with-small-effect-sizes" class="level1" data-number="3"><h1 data-number="3">
+<span class="header-section-number">3</span> Part 2: Selection on Traits with Small Effect Sizes</h1>
+<section id="polygenic-architecture-and-evolution" class="level2" data-number="3.1"><h2 data-number="3.1" class="anchored" data-anchor-id="polygenic-architecture-and-evolution">
+<span class="header-section-number">3.1</span> Polygenic Architecture and Evolution</h2>
+<p>In the lectures, we saw that continuous, quantitative traits are controlled by many genes interacting with the environment (<span class="math inline">\(V_P = V_G + V_E + V_{G\times E}\)</span>). Unlike simple Mendelian traits driven by single mutations of large effect, complex traits have a <strong>polygenic architecture</strong>: hundreds or thousands of genetic variants contribute to trait variation, each explaining only a tiny fraction of the phenotype.</p>
+<p>This aligns with the <strong>Neutral Theory of Molecular Evolution</strong> and the Distribution of Fitness Effects (DFE): most mutations in a population are neutral or nearly neutral, while mutations with large phenotypic or fitness effects are rare.</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+How polygenic architecture changes evolution
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Because most quantitative traits are controlled by many variants of very small effect:</p>
+<ul>
+<li>
+<strong>Adaptation is gradual:</strong> Selection shifts allele frequencies subtly across many loci simultaneously (<strong>polygenic adaptation</strong>).</li>
+<li>
+<strong>Hard selective sweeps are rare:</strong> Because no single variant confers a massive fitness advantage on its own, individual alleles rarely sweep rapidly to fixation.</li>
+<li>
+<strong>Haplotypes matter in the short term:</strong> Selection acts on combinations of alleles carried together on haplotypes until recombination breaks them apart.</li>
+</ul>
+</div>
+</div>
+</section><section id="empirical-case-study-variant-effect-sizes-in-nature" class="level2" data-number="3.2"><h2 data-number="3.2" class="anchored" data-anchor-id="empirical-case-study-variant-effect-sizes-in-nature">
+<span class="header-section-number">3.2</span> Empirical Case Study: Variant Effect Sizes in Nature</h2>
+<p>To see what polygenic effect sizes look like in real genomic data, we will examine genome-wide association (GWAS) summary statistics from a panel of 160 natural strains of the fission yeast <em>Schizosaccharomyces pombe</em> (a haploid eukaryote with 3 chromosomes and a compact 12 Mb genome).</p>
+<p>Rather than focusing on the mechanics of GWAS mapping itself, our goal here is to inspect <strong>how large variant effects actually are</strong> across a genome and <strong>what happens when variants affecting two different traits sit near each other on a chromosome</strong>.</p>
+<p>We will look at data for two ecologically relevant traits:</p>
+<ol type="1">
+<li>
+<strong>Salt tolerance (<code>salt</code>):</strong> Growth rate in 400 mM NaCl (relevant to coastal or high-salinity fruit environments).</li>
+<li>
+<strong>Sugar utilisation (<code>gluc</code>):</strong> Glucose and fructose consumption in grape must (relevant to fermentation environments).</li>
+</ol>
+<section id="loading-the-dataset" class="level3" data-number="3.2.1"><h3 data-number="3.2.1" class="anchored" data-anchor-id="loading-the-dataset">
+<span class="header-section-number">3.2.1</span> Loading the dataset</h3>
+<p>Clear your workspace and load the summary statistics in R:</p>
+<div class="cell">
+<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Clear previous data</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/rm.html">rm</a></span><span class="op">(</span>list <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/ls.html">ls</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Load the GWAS summary data frames (gluc, heat, rich, salt)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/load.html">load</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/connections.html">url</a></span><span class="op">(</span><span class="st">"http://www-users.york.ac.uk/~dj757/BIO00056I/data/gwas-data.Rda"</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Inspect the structure of the salt dataset</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">salt</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">salt</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>Each row represents a single nucleotide polymorphism (SNP) across the genome:</p>
+<ul>
+<li>
+<code>Chr</code> &amp; <code>BP</code>: Chromosome number (1–3) and base-pair position.</li>
+<li>
+<code>Wald_P</code>: P-value testing statistical association between the SNP and the trait.</li>
+<li>
+<code>Effect_size</code>: Estimated proportion of phenotypic variance explained by that SNP.</li>
+</ul></section><section id="visualizing-genome-wide-associations-and-effect-sizes" class="level3" data-number="3.2.2"><h3 data-number="3.2.2" class="anchored" data-anchor-id="visualizing-genome-wide-associations-and-effect-sizes">
+<span class="header-section-number">3.2.2</span> Visualizing genome-wide associations and effect sizes</h3>
+<p>First, let’s plot the association strength (<span class="math inline">\(-\log_{10}(P)\)</span>) across all three chromosomes for salt tolerance (a Manhattan plot), followed by a histogram of the SNP effect sizes:</p>
+<div class="cell">
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Set plotting parameters proportional to chromosome lengths</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/layout.html">layout</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/matrix.html">matrix</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fl">3</span><span class="op">)</span>, <span class="fl">1</span>, <span class="fl">3</span>, byrow <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>, widths <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">5579133</span>, <span class="fl">4539804</span>, <span class="fl">2452883</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/par.html">par</a></span><span class="op">(</span>bty <span class="op">=</span> <span class="st">"l"</span>, cex <span class="op">=</span> <span class="fl">0.8</span>, mar <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">2</span>, <span class="fl">2</span>, <span class="fl">2</span>, <span class="fl">0</span><span class="op">)</span> <span class="op">+</span> <span class="fl">2</span><span class="op">)</span></span>
+<span></span>
+<span><span class="kw">for</span> <span class="op">(</span><span class="va">j</span> <span class="kw">in</span> <span class="fl">1</span><span class="op">:</span><span class="fl">3</span><span class="op">)</span><span class="op">{</span></span>
+<span>      <span class="va">temp</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/subset.html">subset</a></span><span class="op">(</span><span class="va">salt</span>, <span class="va">Chr</span> <span class="op">==</span> <span class="va">j</span><span class="op">)</span></span>
+<span>      <span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="va">temp</span><span class="op">$</span><span class="va">BP</span>, <span class="op">-</span><span class="fu"><a href="https://rdrr.io/r/base/Log.html">log10</a></span><span class="op">(</span><span class="va">temp</span><span class="op">$</span><span class="va">Wald_P</span><span class="op">)</span>,</span>
+<span>           main <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste</a></span><span class="op">(</span><span class="st">"Chr"</span>, <span class="va">j</span><span class="op">)</span>, ylim <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">10</span><span class="op">)</span>,</span>
+<span>           xlab <span class="op">=</span> <span class="st">"Position (bp)"</span>, ylab <span class="op">=</span> <span class="st">"-log10(P)"</span><span class="op">)</span></span>
+<span>      <span class="fu"><a href="https://rdrr.io/r/graphics/abline.html">abline</a></span><span class="op">(</span>h <span class="op">=</span> <span class="op">-</span><span class="fu"><a href="https://rdrr.io/r/base/Log.html">log10</a></span><span class="op">(</span><span class="fl">1e-5</span><span class="op">)</span>, col <span class="op">=</span> <span class="fl">2</span>, lty <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span></span>
+<span><span class="co"># Reset layout and plot the distribution of SNP effect sizes</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/par.html">par</a></span><span class="op">(</span>mfrow <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">1</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/hist.html">hist</a></span><span class="op">(</span><span class="va">salt</span><span class="op">$</span><span class="va">Effect_size</span>, breaks <span class="op">=</span> <span class="fl">30</span>, </span>
+<span>     main <span class="op">=</span> <span class="st">"Distribution of SNP Effect Sizes (Salt Tolerance)"</span>,</span>
+<span>     xlab <span class="op">=</span> <span class="st">"Effect Size (Proportion of Variance Explained)"</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Discussion points: Effect sizes and polygenic selection
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>Look at the histogram of <code>Effect_size</code>. Almost all SNPs have effect sizes well below <code>0.05</code> (explaining <span class="math inline">\(&lt;5\%\)</span> of trait variance). How does this match expectations from Neutral Theory?</li>
+<li>If a population experiences sudden selection for higher salt tolerance, why would you expect subtle allele frequency shifts across many loci rather than a single classic selective sweep?</li>
+</ul>
+</div>
+</div>
+</section><section id="when-linked-variants-affect-two-traits" class="level3" data-number="3.2.3"><h3 data-number="3.2.3" class="anchored" data-anchor-id="when-linked-variants-affect-two-traits">
+<span class="header-section-number">3.2.3</span> When linked variants affect two traits</h3>
+<p>Organisms rarely adapt to one environmental variable in isolation—for example, yeast growing on fruit near the coast may face both high salinity and high sugar concentrations simultaneously.</p>
+<p>Let’s overlay the association signals for <strong>salt tolerance</strong> (black circles) and <strong>glucose/fructose utilisation</strong> (red crosses) across the three chromosomes to see if variants influencing different traits are physically linked:</p>
+<div class="cell">
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/grDevices/pdf.html">pdf</a></span><span class="op">(</span><span class="st">"Two-trait-overlay.pdf"</span>, width <span class="op">=</span> <span class="fl">12</span>, height <span class="op">=</span> <span class="fl">5</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/layout.html">layout</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/matrix.html">matrix</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fl">3</span><span class="op">)</span>, <span class="fl">1</span>, <span class="fl">3</span>, byrow <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>, widths <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">5579133</span>, <span class="fl">4539804</span>, <span class="fl">2452883</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/par.html">par</a></span><span class="op">(</span>bty <span class="op">=</span> <span class="st">"l"</span>, cex <span class="op">=</span> <span class="fl">0.8</span>, mar <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">2</span>, <span class="fl">2</span>, <span class="fl">2</span>, <span class="fl">0</span><span class="op">)</span> <span class="op">+</span> <span class="fl">2</span><span class="op">)</span></span>
+<span></span>
+<span><span class="kw">for</span> <span class="op">(</span><span class="va">j</span> <span class="kw">in</span> <span class="fl">1</span><span class="op">:</span><span class="fl">3</span><span class="op">)</span><span class="op">{</span></span>
+<span>      <span class="va">temp</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/subset.html">subset</a></span><span class="op">(</span><span class="va">salt</span>, <span class="va">Chr</span> <span class="op">==</span> <span class="va">j</span><span class="op">)</span></span>
+<span>      <span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="va">temp</span><span class="op">$</span><span class="va">BP</span>, <span class="op">-</span><span class="fu"><a href="https://rdrr.io/r/base/Log.html">log10</a></span><span class="op">(</span><span class="va">temp</span><span class="op">$</span><span class="va">Wald_P</span><span class="op">)</span>, main <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste</a></span><span class="op">(</span><span class="st">"Chr"</span>, <span class="va">j</span><span class="op">)</span>,</span>
+<span>           ylim <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">10</span><span class="op">)</span>, xlab <span class="op">=</span> <span class="st">"Position (bp)"</span>, ylab <span class="op">=</span> <span class="st">"-log10(P)"</span><span class="op">)</span></span>
+<span>      </span>
+<span>      <span class="va">temp2</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/subset.html">subset</a></span><span class="op">(</span><span class="va">gluc</span>, <span class="va">Chr</span> <span class="op">==</span> <span class="va">j</span><span class="op">)</span></span>
+<span>      <span class="fu"><a href="https://rdrr.io/r/graphics/points.html">points</a></span><span class="op">(</span><span class="va">temp2</span><span class="op">$</span><span class="va">BP</span>, <span class="op">-</span><span class="fu"><a href="https://rdrr.io/r/base/Log.html">log10</a></span><span class="op">(</span><span class="va">temp2</span><span class="op">$</span><span class="va">Wald_P</span><span class="op">)</span>, col <span class="op">=</span> <span class="fl">2</span>, pch <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span>
+<span>      </span>
+<span>      <span class="fu"><a href="https://rdrr.io/r/graphics/abline.html">abline</a></span><span class="op">(</span>h <span class="op">=</span> <span class="op">-</span><span class="fu"><a href="https://rdrr.io/r/base/Log.html">log10</a></span><span class="op">(</span><span class="fl">1e-5</span><span class="op">)</span>, col <span class="op">=</span> <span class="fl">2</span>, lty <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/grDevices/dev.html">dev.off</a></span><span class="op">(</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>Open <code>Two-trait-overlay.pdf</code> and look closely at <strong>Chromosome 3 around 1,500,000 bp</strong>. Notice that a major peak for salt tolerance sits right alongside an important signal for sugar utilisation.</p>
+</section><section id="haplotype-conflict-and-recombination" class="level3" data-number="3.2.4"><h3 data-number="3.2.4" class="anchored" data-anchor-id="haplotype-conflict-and-recombination">
+<span class="header-section-number">3.2.4</span> Haplotype conflict and recombination</h3>
+<p>When beneficial alleles for two different traits sit close together on the same chromosome, their evolutionary fate depends on <strong>linkage disequilibrium</strong> (which haplotype configuration exists in the population):</p>
+<ul>
+<li>
+<strong>Scenario A (Coupling / Same Haplotype):</strong> Beneficial alleles for both traits sit on the same chromosome (<code>AB</code>). Selection favours this haplotype, driving rapid joint adaptation.</li>
+<li>
+<strong>Scenario B (Repulsion / Opposing Haplotypes):</strong> The beneficial allele for salt tolerance (<code>A</code>) is on one chromosome (<code>Ab</code>), while the beneficial allele for sugar metabolism (<code>B</code>) is on a different homolog (<code>aB</code>).</li>
+</ul>
+<p><img src="images/pombe2.jpg" class="img-fluid" style="width:90.0%"></p>
+<p><strong>Figure 1. Beneficial alleles on one haplotype.</strong> Both advantageous variants travel together.</p>
+<p><img src="images/pombe3.jpg" class="img-fluid" style="width:90.0%"></p>
+<p><strong>Figure 2. Beneficial alleles on opposing haplotypes.</strong> Selection for one trait drags the suboptimal allele for the second trait along with it (Hill-Robertson interference / genetic trade-off) until recombination generates the <code>AB</code> haplotype.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Discussion points: Haplotypes and trade-offs
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>In Scenario B, how does tight physical linkage between the two loci slow down multi-trait adaptation?</li>
+<li>How does the local recombination rate (<span class="math inline">\(r\)</span>) determine how quickly a population escapes this evolutionary constraint?</li>
+</ul>
+</div>
+</div>
+<div style="page-break-after: always;"></div>
+</section></section></section><section id="summary-key-takeaways" class="level1" data-number="4"><h1 data-number="4">
+<span class="header-section-number">4</span> Summary: Key Takeaways</h1>
+<ol type="1">
+<li>
+<strong>Linkage vs.&nbsp;LD:</strong> Physical linkage describes proximity on a chromosome, whereas LD measures non-random statistical association of alleles in a population.</li>
+<li>
+<strong>Forces shaping LD:</strong> Recombination decays LD over time, while small effective population size (<span class="math inline">\(N_e\)</span> / drift), selfing, population structure, and selective sweeps generate or maintain LD.</li>
+<li>
+<strong>Polygenic architecture:</strong> Most quantitative traits are governed by many variants with very small effect sizes (<span class="math inline">\(&lt;5\%\)</span> variance explained), meaning adaptation typically proceeds via subtle, polygenic allele frequency shifts rather than dramatic single-locus sweeps.</li>
+<li>
+<strong>Haplotypes &amp; Trade-offs:</strong> In the short term, selection acts on linked haplotypes. When beneficial alleles for different traits sit on opposing haplotypes, recombination is required to unite them and resolve evolutionary trade-offs.</li>
+</ol>
+<div style="page-break-after: always;"></div>
+</section><section id="after-the-workshop-exam-style-questions" class="level1" data-number="5"><h1 data-number="5">
+<span class="header-section-number">5</span> After the workshop: Exam-style questions</h1>
+<p>Exam questions often ask you to apply workshop principles to new species or evolutionary scenarios. Use these questions to test your understanding.</p>
+<section id="question-1-10-points-recombination-and-haplotype-shuffling" class="level2" data-number="5.1"><h2 data-number="5.1" class="anchored" data-anchor-id="question-1-10-points-recombination-and-haplotype-shuffling">
+<span class="header-section-number">5.1</span> Question 1 (10 points): Recombination and haplotype shuffling</h2>
+<p>While in the <strong>“Chromosomes”</strong> tab of <code>LDsim</code>, adjust the recombination rate from low (e.g., <span class="math inline">\(0.05\)</span>) to high (e.g., <span class="math inline">\(0.45\)</span>) and step through the generations. How does increasing the recombination rate affect how quickly the original parental haplotypes (<span class="math inline">\(AB\)</span> and <span class="math inline">\(ab\)</span>) break down into recombinant haplotypes (<span class="math inline">\(Ab\)</span> and <span class="math inline">\(aB\)</span>)?</p>
+<p><strong>Answer:</strong> Increasing the recombination rate (<span class="math inline">\(r\)</span>) significantly accelerates how quickly parental haplotypes (<span class="math inline">\(AB\)</span> and <span class="math inline">\(ab\)</span>) break down into recombinant haplotypes (<span class="math inline">\(Ab\)</span> and <span class="math inline">\(aB\)</span>). At a low recombination rate (<span class="math inline">\(0.05\)</span>), parental haplotypes persist for many generations because crossing over between the two loci is rare. At a high recombination rate (<span class="math inline">\(0.45\)</span>), frequent crossing over rapidly shuffles the alleles, bringing all four haplotypes (<span class="math inline">\(AB\)</span>, <span class="math inline">\(ab\)</span>, <span class="math inline">\(Ab\)</span>, <span class="math inline">\(aB\)</span>) toward equal equilibrium frequencies (<span class="math inline">\(0.25\)</span> each) within just a few generations.</p>
+<hr></section><section id="question-2-10-points-recombination-and-linkage-disequilibrium-decay" class="level2" data-number="5.2"><h2 data-number="5.2" class="anchored" data-anchor-id="question-2-10-points-recombination-and-linkage-disequilibrium-decay">
+<span class="header-section-number">5.2</span> Question 2 (10 points): Recombination and linkage disequilibrium decay</h2>
+<p>Using the <strong>“Frequency tables”</strong> tab in <code>LDsim</code>, advance through several generations at high and low recombination rates as before. How quickly does LD (<span class="math inline">\(D\)</span>) change across generations at high versus low recombination, and what happens to the individual allele frequencies?</p>
+<p><strong>Answer:</strong> At a high recombination rate (<span class="math inline">\(0.45\)</span>), linkage disequilibrium (<span class="math inline">\(D\)</span>) drops sharply each generation, decaying by nearly half per generation (<span class="math inline">\(D_{t+1} = (1 - r)D_t\)</span>) and reaching near-zero equilibrium very quickly. At a low recombination rate (<span class="math inline">\(0.05\)</span>), LD decays much more slowly, remaining elevated across many generations because the alleles stay physically linked on the same parental chromosomes. Throughout both runs, the individual single-locus allele frequencies (<span class="math inline">\(p_A, p_a, p_B, p_b\)</span>) remain constant because recombination shuffles haplotypes without changing allele frequencies.</p>
+<hr></section><section id="question-3-10-points-population-size-n_e-and-genetic-drift-on-ld" class="level2" data-number="5.3"><h2 data-number="5.3" class="anchored" data-anchor-id="question-3-10-points-population-size-n_e-and-genetic-drift-on-ld">
+<span class="header-section-number">5.3</span> Question 3 (10 points): Population size (<span class="math inline">\(N_e\)</span>) and genetic drift on LD</h2>
+<p>In the <strong>“Change Over Time”</strong> tab of <code>LDsim</code>, set the number of generations to maximum, and compare simulations run at maximum population size versus very small population sizes (keeping recombination rate constant). How does population size affect LD decay?</p>
+<p><strong>Answer:</strong> At maximum population size, genetic drift is negligible, so the simulated LD trajectory closely tracks the smooth deterministic decay curve predicted by the recombination rate alone. At small population sizes, genetic drift introduces strong random sampling error each generation—causing the simulated LD line to fluctuate erratically, diverge from the theoretical expectation, and often stay artificially elevated (or collapse to zero prematurely if one of the alleles randomly drifts to fixation).</p>
+<hr></section><section id="question-4-10-points-polygenic-traits-and-neutral-theory" class="level2" data-number="5.4"><h2 data-number="5.4" class="anchored" data-anchor-id="question-4-10-points-polygenic-traits-and-neutral-theory">
+<span class="header-section-number">5.4</span> Question 4 (10 points): Polygenic traits and Neutral Theory</h2>
+<ol type="a">
+<li>
+<strong>Define</strong> the difference between a simple (single-gene) trait and a quantitative (polygenic) trait. (2 points)</li>
+</ol>
+<p><strong>Answer:</strong> A simple (single-gene) trait is controlled by variation at a single locus, producing discrete phenotypes (e.g., Mendel’s pea colour). A quantitative trait is influenced by many loci across the genome—often interacting with the environment—each contributing a small effect to produce a continuous distribution of phenotypes.</p>
+<ol start="2" type="a">
+<li>The histogram of SNP effect sizes in our case study is heavily skewed toward zero. Using the <strong>Neutral Theory of Molecular Evolution</strong>, <strong>explain</strong> why most genetic variants in a population have little or no effect on traits or fitness. (4 points)</li>
+</ol>
+<p><strong>Answer:</strong> Neutral Theory states that most genetic variation persisting within a population is selectively neutral or nearly neutral. At the molecular level, synonymous substitutions do not alter amino acid sequences, and many non-coding or conservative amino acid changes have negligible functional impact. Furthermore, purifying selection efficiently removes strongly deleterious mutations, while rare strongly beneficial mutations sweep quickly to fixation—leaving mostly neutral or tiny-effect variants segregating in the population.</p>
+<ol start="3" type="a">
+<li>
+<strong>Explain</strong> why adaptation in a highly polygenic trait rarely produces classic hard selective sweeps across the genome. (4 points)</li>
+</ol>
+<p><strong>Answer:</strong> A hard selective sweep requires strong positive selection (<span class="math inline">\(s\)</span>) driving a single beneficial mutation rapidly to fixation. In a polygenic trait controlled by hundreds of small-effect loci, each individual allele contributes only a tiny fraction to fitness, so selection on any single locus is very weak. Instead of one allele sweeping to fixation, the population adapts via small, simultaneous shifts in allele frequencies across many loci (<strong>polygenic adaptation</strong>), leaving minimal sweep signatures in local diversity or LD.</p>
+<hr></section><section id="question-5-10-points-linked-variants-and-evolutionary-trade-offs" class="level2" data-number="5.5"><h2 data-number="5.5" class="anchored" data-anchor-id="question-5-10-points-linked-variants-and-evolutionary-trade-offs">
+<span class="header-section-number">5.5</span> Question 5 (10 points): Linked variants and evolutionary trade-offs</h2>
+<p>In our two-trait overlay, association peaks for salt tolerance and sugar utilisation sat close together on Chromosome 3.</p>
+<ol type="a">
+<li>
+<strong>Describe</strong> what an overlapping or adjacent peak for two traits suggests about their genetic basis. (3 points)</li>
+</ol>
+<p><strong>Answer:</strong> It suggests either <strong>pleiotropy</strong> (a single causal gene or mutation affects both salt tolerance and sugar metabolism simultaneously) or tight <strong>physical linkage</strong> (two distinct genes influencing each trait separately sit very close together on the same chromosome and are inherited in LD).</p>
+<ol start="2" type="a">
+<li>
+<strong>Explain</strong> how recombination resolves an evolutionary conflict when beneficial alleles for two traits initially arise on opposing haplotypes (<code>Ab</code> and <code>aB</code>). (4 points)</li>
+</ol>
+<p><strong>Answer:</strong> When beneficial alleles sit on opposing haplotypes, selection for one trait inevitably increases the frequency of the less-fit allele for the second trait (creating a genetic trade-off). Meiotic recombination between homologous chromosomes can cross over between the two loci, generating a new recombinant haplotype (<code>AB</code>) that carries both beneficial alleles together. Positive selection can then increase the frequency of this optimal haplotype, resolving the conflict.</p>
+<ol start="3" type="a">
+<li>
+<strong>Predict</strong> how the resolution of this conflict would differ if the two loci were located inside a chromosomal inversion. (3 points)</li>
+</ol>
+<p><strong>Answer:</strong> Chromosomal inversions strongly suppress effective recombination in heterozygotes because crossover products within the inverted region often produce unbalanced, inviable gametes. Consequently, the opposing haplotypes (<code>Ab</code> and <code>aB</code>) would remain locked in strong LD, severely delaying or preventing the creation of the optimal <code>AB</code> haplotype.</p>
+
+
+<!-- -->
+
+</section></section></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    // For code content inside modals, clipBoardJS needs to be initialized with a container option
+    // TODO: Check when it could be a function (https://github.com/zenorocha/clipboard.js/issues/860)
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+  const viewSource = window.document.getElementById('quarto-view-source') ||
+                     window.document.getElementById('quarto-code-tools-source');
+  if (viewSource) {
+    const sourceUrl = viewSource.getAttribute("data-quarto-source-url");
+    viewSource.addEventListener("click", function(e) {
+      if (sourceUrl) {
+        // rstudio viewer pane
+        if (/\bcapabilities=\b/.test(window.location)) {
+          window.open(sourceUrl);
+        } else {
+          window.location.href = sourceUrl;
+        }
+      } else {
+        const modal = new bootstrap.Modal(document.getElementById('quarto-embedded-source-code-modal'));
+        modal.show();
+      }
+      return false;
+    });
+  }
+  function toggleCodeHandler(show) {
+    return function(e) {
+      const detailsSrc = window.document.querySelectorAll(".cell > details > .sourceCode");
+      for (let i=0; i<detailsSrc.length; i++) {
+        const details = detailsSrc[i].parentElement;
+        if (show) {
+          details.open = true;
+        } else {
+          details.removeAttribute("open");
+        }
+      }
+      const cellCodeDivs = window.document.querySelectorAll(".cell > .sourceCode");
+      const fromCls = show ? "hidden" : "unhidden";
+      const toCls = show ? "unhidden" : "hidden";
+      for (let i=0; i<cellCodeDivs.length; i++) {
+        const codeDiv = cellCodeDivs[i];
+        if (codeDiv.classList.contains(fromCls)) {
+          codeDiv.classList.remove(fromCls);
+          codeDiv.classList.add(toCls);
+        } 
+      }
+      return false;
+    }
+  }
+  const hideAllCode = window.document.getElementById("quarto-hide-all-code");
+  if (hideAllCode) {
+    hideAllCode.addEventListener("click", toggleCodeHandler(false));
+  }
+  const showAllCode = window.document.getElementById("quarto-show-all-code");
+  if (showAllCode) {
+    showAllCode.addEventListener("click", toggleCodeHandler(true));
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp('/' + window.location.host + '/');
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      // TODO in 1.5, we should make sure this works without a callout special case
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
+<div class="sourceCode" id="cb5" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "BIO00056I Workshop: Linkage, LD, and Polygenic Evolution"</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="an">author:</span><span class="co"> Daniel Jeffares</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="an">date:</span><span class="co"> last-modified</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="an">format:</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="co">    html:</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="co">        code-copy: true</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="co">        code-tools: true</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="co">        code-link: true</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="co">        toc: true</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a><span class="co">        number-sections: true</span></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a><span class="co">        toc-location: right</span></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a><span class="co">        toc-depth: 2</span></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a><span class="co">        highlight-style: github</span></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a><span class="co">    pdf:</span></span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a><span class="co">      toc: true</span></span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a><span class="co">      number-sections: true</span></span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a><span class="co">      colorlinks: true</span></span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a><span class="an">editor:</span><span class="co"> source</span></span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a><span class="fu"># Learning objectives</span></span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>Distinguish between physical linkage and linkage disequilibrium (LD), and understand how evolutionary forces shape LD decay.</span>
+<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Understand the genetic architecture of quantitative traits (many loci of small effect) and how this alters our perspective on adaptation and selective sweeps.</span>
+<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Explore how haplotypes and linkage create evolutionary constraints or trade-offs when selection acts on multiple traits simultaneously.</span>
+<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-30"><a href="#cb5-30" aria-hidden="true" tabindex="-1"></a><span class="fu"># Part 1: Understanding Linkage and Linkage Disequilibrium</span></span>
+<span id="cb5-31"><a href="#cb5-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-32"><a href="#cb5-32" aria-hidden="true" tabindex="-1"></a><span class="fu">## Concepts from the lectures</span></span>
+<span id="cb5-33"><a href="#cb5-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-34"><a href="#cb5-34" aria-hidden="true" tabindex="-1"></a>Before running the simulation, let's recap two closely related concepts that are fundamental to population genomics and evolutionary genetics:</span>
+<span id="cb5-35"><a href="#cb5-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-36"><a href="#cb5-36" aria-hidden="true" tabindex="-1"></a><span class="ss">* </span>**Physical Linkage** refers to the physical co-localization of two or more loci on the same chromosome. Loci that sit close together physically are less likely to be separated by crossing over during meiosis.</span>
+<span id="cb5-37"><a href="#cb5-37" aria-hidden="true" tabindex="-1"></a><span class="ss">* </span>**Linkage Disequilibrium (LD)** is a population-level statistical measure: the non-random association of alleles at different loci across a population. Two loci are in LD when certain combinations of alleles (haplotypes) occur more or less frequently than expected by chance given their individual allele frequencies.</span>
+<span id="cb5-38"><a href="#cb5-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-39"><a href="#cb5-39" aria-hidden="true" tabindex="-1"></a>While physical linkage often causes LD, the two are not identical—loci on *different* chromosomes can transiently be in LD (for example, right after two distinct populations mix), and loci on the *same* chromosome can reach linkage equilibrium if enough generations of recombination pass.</span>
+<span id="cb5-40"><a href="#cb5-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-41"><a href="#cb5-41" aria-hidden="true" tabindex="-1"></a><span class="fu">### LD Decay and the Forces Governing It</span></span>
+<span id="cb5-42"><a href="#cb5-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-43"><a href="#cb5-43" aria-hidden="true" tabindex="-1"></a>Over time, meiotic recombination shuffles alleles between homologous chromosomes, breaking down parental haplotypes and causing **LD decay** toward zero. However, the speed and pattern of LD decay across a genome depend on several evolutionary and demographic factors:</span>
+<span id="cb5-44"><a href="#cb5-44" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-45"><a href="#cb5-45" aria-hidden="true" tabindex="-1"></a><span class="ss">* </span>**Recombination rate ($r$):** Higher recombination rates break down allele associations rapidly; low recombination regions (such as inversions or centromeres) preserve long haplotypes.</span>
+<span id="cb5-46"><a href="#cb5-46" aria-hidden="true" tabindex="-1"></a><span class="ss">* </span>**Effective population size ($N_e$):** In small populations, random **genetic drift** generates sampling noise that creates new, random allele associations, keeping LD artificially elevated and erratic compared to large populations.</span>
+<span id="cb5-47"><a href="#cb5-47" aria-hidden="true" tabindex="-1"></a><span class="ss">* </span>**Mating system:** Self-fertilizing or predominantly asexual species have far lower effective recombination than obligate outcrossers, leading to extensive, genome-wide LD.</span>
+<span id="cb5-48"><a href="#cb5-48" aria-hidden="true" tabindex="-1"></a><span class="ss">* </span>**Natural selection:** During a **selective sweep**, positive selection drives a beneficial mutation to high frequency so quickly that adjacent neutral variants hitchhike along with it, creating a localized region of elevated LD and Extended Haplotype Homozygosity (EHH).</span>
+<span id="cb5-49"><a href="#cb5-49" aria-hidden="true" tabindex="-1"></a><span class="ss">* </span>**Population structure &amp; admixture:** Mixing between genetically differentiated subpopulations creates statistical LD across the genome until random mating and recombination break those associations down.</span>
+<span id="cb5-50"><a href="#cb5-50" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-51"><a href="#cb5-51" aria-hidden="true" tabindex="-1"></a>::: {.callout-note}</span>
+<span id="cb5-52"><a href="#cb5-52" aria-hidden="true" tabindex="-1"></a><span class="fu"># Key Glossary</span></span>
+<span id="cb5-53"><a href="#cb5-53" aria-hidden="true" tabindex="-1"></a><span class="ss">* </span>**Haplotype:** A set of genetic variants along a single chromosome that tend to be inherited together.</span>
+<span id="cb5-54"><a href="#cb5-54" aria-hidden="true" tabindex="-1"></a><span class="ss">* </span>**Linkage Disequilibrium (LD):** Non-random association of alleles at two or more loci in a population.</span>
+<span id="cb5-55"><a href="#cb5-55" aria-hidden="true" tabindex="-1"></a><span class="ss">* </span>**Selective sweep:** Rapid increase in frequency of a beneficial allele, reducing nearby genetic variation and increasing local LD via genetic hitchhiking.</span>
+<span id="cb5-56"><a href="#cb5-56" aria-hidden="true" tabindex="-1"></a><span class="ss">* </span>**Polygenic trait:** A quantitative phenotype influenced by genetic variation across many loci, each typically contributing a small effect.</span>
+<span id="cb5-57"><a href="#cb5-57" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb5-58"><a href="#cb5-58" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-59"><a href="#cb5-59" aria-hidden="true" tabindex="-1"></a><span class="fu">## Simulating LD in R (`LDsim`)</span></span>
+<span id="cb5-60"><a href="#cb5-60" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-61"><a href="#cb5-61" aria-hidden="true" tabindex="-1"></a>To see how recombination rate and population size govern haplotype shuffling and LD decay in real time, we will use an interactive Shiny app called <span class="in">`LDsim`</span>.</span>
+<span id="cb5-62"><a href="#cb5-62" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-63"><a href="#cb5-63" aria-hidden="true" tabindex="-1"></a>In RStudio, run the following code to install the required packages into a personal library and launch <span class="in">`LDsim`</span>:</span>
+<span id="cb5-64"><a href="#cb5-64" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-67"><a href="#cb5-67" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb5-68"><a href="#cb5-68" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
+<span id="cb5-69"><a href="#cb5-69" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-70"><a href="#cb5-70" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Create a writable personal library folder and add it to R's library search path</span></span>
+<span id="cb5-71"><a href="#cb5-71" aria-hidden="true" tabindex="-1"></a>user_lib <span class="ot">&lt;-</span> <span class="fu">path.expand</span>(<span class="st">"~/R_libs"</span>)</span>
+<span id="cb5-72"><a href="#cb5-72" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">dir.exists</span>(user_lib)) {</span>
+<span id="cb5-73"><a href="#cb5-73" aria-hidden="true" tabindex="-1"></a>  <span class="fu">dir.create</span>(user_lib, <span class="at">recursive =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb5-74"><a href="#cb5-74" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb5-75"><a href="#cb5-75" aria-hidden="true" tabindex="-1"></a><span class="fu">.libPaths</span>(<span class="fu">c</span>(user_lib, <span class="fu">.libPaths</span>()))</span>
+<span id="cb5-76"><a href="#cb5-76" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-77"><a href="#cb5-77" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Install any missing packages into that writable folder</span></span>
+<span id="cb5-78"><a href="#cb5-78" aria-hidden="true" tabindex="-1"></a>pkgs <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"plyr"</span>, <span class="st">"ggplot2"</span>, <span class="st">"shiny"</span>, <span class="st">"cowplot"</span>, <span class="st">"reshape"</span>)</span>
+<span id="cb5-79"><a href="#cb5-79" aria-hidden="true" tabindex="-1"></a>dl_pkgs <span class="ot">&lt;-</span> <span class="fu">subset</span>(pkgs, <span class="sc">!</span>pkgs <span class="sc">%in%</span> <span class="fu">rownames</span>(<span class="fu">installed.packages</span>(<span class="at">lib.loc =</span> user_lib)))</span>
+<span id="cb5-80"><a href="#cb5-80" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">length</span>(dl_pkgs) <span class="sc">!=</span> <span class="dv">0</span>) {</span>
+<span id="cb5-81"><a href="#cb5-81" aria-hidden="true" tabindex="-1"></a>  <span class="fu">install.packages</span>(dl_pkgs, <span class="at">lib =</span> user_lib, <span class="at">repos =</span> <span class="st">"https://cloud.r-project.org"</span>)</span>
+<span id="cb5-82"><a href="#cb5-82" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb5-83"><a href="#cb5-83" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-84"><a href="#cb5-84" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. Load shiny from the writable folder and launch LDsim</span></span>
+<span id="cb5-85"><a href="#cb5-85" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(shiny, <span class="at">lib.loc =</span> user_lib)</span>
+<span id="cb5-86"><a href="#cb5-86" aria-hidden="true" tabindex="-1"></a><span class="fu">runGitHub</span>(<span class="at">username =</span> <span class="st">"cjbattey"</span>, <span class="at">repo =</span> <span class="st">"LDsim"</span>)</span>
+<span id="cb5-87"><a href="#cb5-87" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb5-88"><a href="#cb5-88" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-89"><a href="#cb5-89" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip}</span>
+<span id="cb5-90"><a href="#cb5-90" aria-hidden="true" tabindex="-1"></a><span class="fu"># Tasks in `LDsim`</span></span>
+<span id="cb5-91"><a href="#cb5-91" aria-hidden="true" tabindex="-1"></a>As you explore the app tabs, test the following scenarios (you will answer formal questions on these at the end of the workshop):</span>
+<span id="cb5-92"><a href="#cb5-92" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-93"><a href="#cb5-93" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>**Chromosomes tab:** Compare a low recombination rate ($r = 0.05$) against a high recombination rate ($r = 0.45$) over several generations. Watch how quickly parental haplotypes ($AB$ and $ab$) break down into recombinant haplotypes ($Ab$ and $aB$).</span>
+<span id="cb5-94"><a href="#cb5-94" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>**Frequency tables tab:** Observe how the linkage disequilibrium statistic ($D$) decays across generations under high vs. low recombination, while single-locus allele frequencies remain unchanged.</span>
+<span id="cb5-95"><a href="#cb5-95" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>**Change Over Time tab:** Set generations to maximum and compare LD decay curves at maximum population size ($N$) versus very small population sizes. Notice how genetic drift causes simulated LD to deviate from deterministic expectations.</span>
+<span id="cb5-96"><a href="#cb5-96" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb5-97"><a href="#cb5-97" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-98"><a href="#cb5-98" aria-hidden="true" tabindex="-1"></a>{{&lt; pagebreak &gt;}}</span>
+<span id="cb5-99"><a href="#cb5-99" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-100"><a href="#cb5-100" aria-hidden="true" tabindex="-1"></a><span class="fu"># Part 2: Selection on Traits with Small Effect Sizes</span></span>
+<span id="cb5-101"><a href="#cb5-101" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-102"><a href="#cb5-102" aria-hidden="true" tabindex="-1"></a><span class="fu">## Polygenic Architecture and Evolution</span></span>
+<span id="cb5-103"><a href="#cb5-103" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-104"><a href="#cb5-104" aria-hidden="true" tabindex="-1"></a>In the lectures, we saw that continuous, quantitative traits are controlled by many genes interacting with the environment ($V_P = V_G + V_E + V_{G\times E}$). Unlike simple Mendelian traits driven by single mutations of large effect, complex traits have a **polygenic architecture**: hundreds or thousands of genetic variants contribute to trait variation, each explaining only a tiny fraction of the phenotype.</span>
+<span id="cb5-105"><a href="#cb5-105" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-106"><a href="#cb5-106" aria-hidden="true" tabindex="-1"></a>This aligns with the **Neutral Theory of Molecular Evolution** and the Distribution of Fitness Effects (DFE): most mutations in a population are neutral or nearly neutral, while mutations with large phenotypic or fitness effects are rare.</span>
+<span id="cb5-107"><a href="#cb5-107" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-108"><a href="#cb5-108" aria-hidden="true" tabindex="-1"></a>::: {.callout-important}</span>
+<span id="cb5-109"><a href="#cb5-109" aria-hidden="true" tabindex="-1"></a><span class="fu"># How polygenic architecture changes evolution</span></span>
+<span id="cb5-110"><a href="#cb5-110" aria-hidden="true" tabindex="-1"></a>Because most quantitative traits are controlled by many variants of very small effect:</span>
+<span id="cb5-111"><a href="#cb5-111" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-112"><a href="#cb5-112" aria-hidden="true" tabindex="-1"></a><span class="ss">* </span>**Adaptation is gradual:** Selection shifts allele frequencies subtly across many loci simultaneously (**polygenic adaptation**).</span>
+<span id="cb5-113"><a href="#cb5-113" aria-hidden="true" tabindex="-1"></a><span class="ss">* </span>**Hard selective sweeps are rare:** Because no single variant confers a massive fitness advantage on its own, individual alleles rarely sweep rapidly to fixation.</span>
+<span id="cb5-114"><a href="#cb5-114" aria-hidden="true" tabindex="-1"></a><span class="ss">* </span>**Haplotypes matter in the short term:** Selection acts on combinations of alleles carried together on haplotypes until recombination breaks them apart.</span>
+<span id="cb5-115"><a href="#cb5-115" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb5-116"><a href="#cb5-116" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-117"><a href="#cb5-117" aria-hidden="true" tabindex="-1"></a><span class="fu">## Empirical Case Study: Variant Effect Sizes in Nature</span></span>
+<span id="cb5-118"><a href="#cb5-118" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-119"><a href="#cb5-119" aria-hidden="true" tabindex="-1"></a>To see what polygenic effect sizes look like in real genomic data, we will examine genome-wide association (GWAS) summary statistics from a panel of 160 natural strains of the fission yeast *Schizosaccharomyces pombe* (a haploid eukaryote with 3 chromosomes and a compact 12 Mb genome).</span>
+<span id="cb5-120"><a href="#cb5-120" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-121"><a href="#cb5-121" aria-hidden="true" tabindex="-1"></a>Rather than focusing on the mechanics of GWAS mapping itself, our goal here is to inspect **how large variant effects actually are** across a genome and **what happens when variants affecting two different traits sit near each other on a chromosome**.</span>
+<span id="cb5-122"><a href="#cb5-122" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-123"><a href="#cb5-123" aria-hidden="true" tabindex="-1"></a>We will look at data for two ecologically relevant traits:</span>
+<span id="cb5-124"><a href="#cb5-124" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-125"><a href="#cb5-125" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>**Salt tolerance (`salt`):** Growth rate in 400 mM NaCl (relevant to coastal or high-salinity fruit environments).</span>
+<span id="cb5-126"><a href="#cb5-126" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>**Sugar utilisation (`gluc`):** Glucose and fructose consumption in grape must (relevant to fermentation environments).</span>
+<span id="cb5-127"><a href="#cb5-127" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-128"><a href="#cb5-128" aria-hidden="true" tabindex="-1"></a><span class="fu">### Loading the dataset</span></span>
+<span id="cb5-129"><a href="#cb5-129" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-130"><a href="#cb5-130" aria-hidden="true" tabindex="-1"></a>Clear your workspace and load the summary statistics in R:</span>
+<span id="cb5-131"><a href="#cb5-131" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-134"><a href="#cb5-134" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb5-135"><a href="#cb5-135" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: true</span></span>
+<span id="cb5-136"><a href="#cb5-136" aria-hidden="true" tabindex="-1"></a><span class="co">#| warning: false</span></span>
+<span id="cb5-137"><a href="#cb5-137" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
+<span id="cb5-138"><a href="#cb5-138" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-139"><a href="#cb5-139" aria-hidden="true" tabindex="-1"></a><span class="co"># Clear previous data</span></span>
+<span id="cb5-140"><a href="#cb5-140" aria-hidden="true" tabindex="-1"></a><span class="fu">rm</span>(<span class="at">list =</span> <span class="fu">ls</span>())</span>
+<span id="cb5-141"><a href="#cb5-141" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-142"><a href="#cb5-142" aria-hidden="true" tabindex="-1"></a><span class="co"># Load the GWAS summary data frames (gluc, heat, rich, salt)</span></span>
+<span id="cb5-143"><a href="#cb5-143" aria-hidden="true" tabindex="-1"></a><span class="fu">load</span>(<span class="fu">url</span>(<span class="st">"http://www-users.york.ac.uk/~dj757/BIO00056I/data/gwas-data.Rda"</span>))</span>
+<span id="cb5-144"><a href="#cb5-144" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-145"><a href="#cb5-145" aria-hidden="true" tabindex="-1"></a><span class="co"># Inspect the structure of the salt dataset</span></span>
+<span id="cb5-146"><a href="#cb5-146" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(salt)</span>
+<span id="cb5-147"><a href="#cb5-147" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(salt)</span>
+<span id="cb5-148"><a href="#cb5-148" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb5-149"><a href="#cb5-149" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-150"><a href="#cb5-150" aria-hidden="true" tabindex="-1"></a>Each row represents a single nucleotide polymorphism (SNP) across the genome:</span>
+<span id="cb5-151"><a href="#cb5-151" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-152"><a href="#cb5-152" aria-hidden="true" tabindex="-1"></a><span class="ss">* </span><span class="in">`Chr`</span> &amp; <span class="in">`BP`</span>: Chromosome number (1–3) and base-pair position.</span>
+<span id="cb5-153"><a href="#cb5-153" aria-hidden="true" tabindex="-1"></a><span class="ss">* </span><span class="in">`Wald_P`</span>: P-value testing statistical association between the SNP and the trait.</span>
+<span id="cb5-154"><a href="#cb5-154" aria-hidden="true" tabindex="-1"></a><span class="ss">* </span><span class="in">`Effect_size`</span>: Estimated proportion of phenotypic variance explained by that SNP.</span>
+<span id="cb5-155"><a href="#cb5-155" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-156"><a href="#cb5-156" aria-hidden="true" tabindex="-1"></a><span class="fu">### Visualizing genome-wide associations and effect sizes</span></span>
+<span id="cb5-157"><a href="#cb5-157" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-158"><a href="#cb5-158" aria-hidden="true" tabindex="-1"></a>First, let's plot the association strength ($-\log_{10}(P)$) across all three chromosomes for salt tolerance (a Manhattan plot), followed by a histogram of the SNP effect sizes:</span>
+<span id="cb5-159"><a href="#cb5-159" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-162"><a href="#cb5-162" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb5-163"><a href="#cb5-163" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: true</span></span>
+<span id="cb5-164"><a href="#cb5-164" aria-hidden="true" tabindex="-1"></a><span class="co">#| warning: false</span></span>
+<span id="cb5-165"><a href="#cb5-165" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
+<span id="cb5-166"><a href="#cb5-166" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-167"><a href="#cb5-167" aria-hidden="true" tabindex="-1"></a><span class="co"># Set plotting parameters proportional to chromosome lengths</span></span>
+<span id="cb5-168"><a href="#cb5-168" aria-hidden="true" tabindex="-1"></a><span class="fu">layout</span>(<span class="fu">matrix</span>(<span class="fu">c</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>), <span class="dv">1</span>, <span class="dv">3</span>, <span class="at">byrow =</span> <span class="cn">TRUE</span>), <span class="at">widths =</span> <span class="fu">c</span>(<span class="dv">5579133</span>, <span class="dv">4539804</span>, <span class="dv">2452883</span>))</span>
+<span id="cb5-169"><a href="#cb5-169" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">bty =</span> <span class="st">"l"</span>, <span class="at">cex =</span> <span class="fl">0.8</span>, <span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">0</span>) <span class="sc">+</span> <span class="dv">2</span>)</span>
+<span id="cb5-170"><a href="#cb5-170" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-171"><a href="#cb5-171" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (j <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>){</span>
+<span id="cb5-172"><a href="#cb5-172" aria-hidden="true" tabindex="-1"></a>      temp <span class="ot">&lt;-</span> <span class="fu">subset</span>(salt, Chr <span class="sc">==</span> j)</span>
+<span id="cb5-173"><a href="#cb5-173" aria-hidden="true" tabindex="-1"></a>      <span class="fu">plot</span>(temp<span class="sc">$</span>BP, <span class="sc">-</span><span class="fu">log10</span>(temp<span class="sc">$</span>Wald_P),</span>
+<span id="cb5-174"><a href="#cb5-174" aria-hidden="true" tabindex="-1"></a>           <span class="at">main =</span> <span class="fu">paste</span>(<span class="st">"Chr"</span>, j), <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">10</span>),</span>
+<span id="cb5-175"><a href="#cb5-175" aria-hidden="true" tabindex="-1"></a>           <span class="at">xlab =</span> <span class="st">"Position (bp)"</span>, <span class="at">ylab =</span> <span class="st">"-log10(P)"</span>)</span>
+<span id="cb5-176"><a href="#cb5-176" aria-hidden="true" tabindex="-1"></a>      <span class="fu">abline</span>(<span class="at">h =</span> <span class="sc">-</span><span class="fu">log10</span>(<span class="fl">1e-5</span>), <span class="at">col =</span> <span class="dv">2</span>, <span class="at">lty =</span> <span class="dv">2</span>)</span>
+<span id="cb5-177"><a href="#cb5-177" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb5-178"><a href="#cb5-178" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-179"><a href="#cb5-179" aria-hidden="true" tabindex="-1"></a><span class="co"># Reset layout and plot the distribution of SNP effect sizes</span></span>
+<span id="cb5-180"><a href="#cb5-180" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>))</span>
+<span id="cb5-181"><a href="#cb5-181" aria-hidden="true" tabindex="-1"></a><span class="fu">hist</span>(salt<span class="sc">$</span>Effect_size, <span class="at">breaks =</span> <span class="dv">30</span>, </span>
+<span id="cb5-182"><a href="#cb5-182" aria-hidden="true" tabindex="-1"></a>     <span class="at">main =</span> <span class="st">"Distribution of SNP Effect Sizes (Salt Tolerance)"</span>,</span>
+<span id="cb5-183"><a href="#cb5-183" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Effect Size (Proportion of Variance Explained)"</span>)</span>
+<span id="cb5-184"><a href="#cb5-184" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb5-185"><a href="#cb5-185" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-186"><a href="#cb5-186" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip}</span>
+<span id="cb5-187"><a href="#cb5-187" aria-hidden="true" tabindex="-1"></a><span class="fu"># Discussion points: Effect sizes and polygenic selection</span></span>
+<span id="cb5-188"><a href="#cb5-188" aria-hidden="true" tabindex="-1"></a><span class="ss">* </span>Look at the histogram of <span class="in">`Effect_size`</span>. Almost all SNPs have effect sizes well below <span class="in">`0.05`</span> (explaining $&lt;5\%$ of trait variance). How does this match expectations from Neutral Theory?</span>
+<span id="cb5-189"><a href="#cb5-189" aria-hidden="true" tabindex="-1"></a><span class="ss">* </span>If a population experiences sudden selection for higher salt tolerance, why would you expect subtle allele frequency shifts across many loci rather than a single classic selective sweep?</span>
+<span id="cb5-190"><a href="#cb5-190" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb5-191"><a href="#cb5-191" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-192"><a href="#cb5-192" aria-hidden="true" tabindex="-1"></a><span class="fu">### When linked variants affect two traits</span></span>
+<span id="cb5-193"><a href="#cb5-193" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-194"><a href="#cb5-194" aria-hidden="true" tabindex="-1"></a>Organisms rarely adapt to one environmental variable in isolation—for example, yeast growing on fruit near the coast may face both high salinity and high sugar concentrations simultaneously.</span>
+<span id="cb5-195"><a href="#cb5-195" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-196"><a href="#cb5-196" aria-hidden="true" tabindex="-1"></a>Let's overlay the association signals for **salt tolerance** (black circles) and **glucose/fructose utilisation** (red crosses) across the three chromosomes to see if variants influencing different traits are physically linked:</span>
+<span id="cb5-197"><a href="#cb5-197" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-200"><a href="#cb5-200" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb5-201"><a href="#cb5-201" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: true</span></span>
+<span id="cb5-202"><a href="#cb5-202" aria-hidden="true" tabindex="-1"></a><span class="co">#| warning: false</span></span>
+<span id="cb5-203"><a href="#cb5-203" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
+<span id="cb5-204"><a href="#cb5-204" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-205"><a href="#cb5-205" aria-hidden="true" tabindex="-1"></a><span class="fu">pdf</span>(<span class="st">"Two-trait-overlay.pdf"</span>, <span class="at">width =</span> <span class="dv">12</span>, <span class="at">height =</span> <span class="dv">5</span>)</span>
+<span id="cb5-206"><a href="#cb5-206" aria-hidden="true" tabindex="-1"></a><span class="fu">layout</span>(<span class="fu">matrix</span>(<span class="fu">c</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>), <span class="dv">1</span>, <span class="dv">3</span>, <span class="at">byrow =</span> <span class="cn">TRUE</span>), <span class="at">widths =</span> <span class="fu">c</span>(<span class="dv">5579133</span>, <span class="dv">4539804</span>, <span class="dv">2452883</span>))</span>
+<span id="cb5-207"><a href="#cb5-207" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">bty =</span> <span class="st">"l"</span>, <span class="at">cex =</span> <span class="fl">0.8</span>, <span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">0</span>) <span class="sc">+</span> <span class="dv">2</span>)</span>
+<span id="cb5-208"><a href="#cb5-208" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-209"><a href="#cb5-209" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (j <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>){</span>
+<span id="cb5-210"><a href="#cb5-210" aria-hidden="true" tabindex="-1"></a>      temp <span class="ot">&lt;-</span> <span class="fu">subset</span>(salt, Chr <span class="sc">==</span> j)</span>
+<span id="cb5-211"><a href="#cb5-211" aria-hidden="true" tabindex="-1"></a>      <span class="fu">plot</span>(temp<span class="sc">$</span>BP, <span class="sc">-</span><span class="fu">log10</span>(temp<span class="sc">$</span>Wald_P), <span class="at">main =</span> <span class="fu">paste</span>(<span class="st">"Chr"</span>, j),</span>
+<span id="cb5-212"><a href="#cb5-212" aria-hidden="true" tabindex="-1"></a>           <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">10</span>), <span class="at">xlab =</span> <span class="st">"Position (bp)"</span>, <span class="at">ylab =</span> <span class="st">"-log10(P)"</span>)</span>
+<span id="cb5-213"><a href="#cb5-213" aria-hidden="true" tabindex="-1"></a>      </span>
+<span id="cb5-214"><a href="#cb5-214" aria-hidden="true" tabindex="-1"></a>      temp2 <span class="ot">&lt;-</span> <span class="fu">subset</span>(gluc, Chr <span class="sc">==</span> j)</span>
+<span id="cb5-215"><a href="#cb5-215" aria-hidden="true" tabindex="-1"></a>      <span class="fu">points</span>(temp2<span class="sc">$</span>BP, <span class="sc">-</span><span class="fu">log10</span>(temp2<span class="sc">$</span>Wald_P), <span class="at">col =</span> <span class="dv">2</span>, <span class="at">pch =</span> <span class="dv">3</span>)</span>
+<span id="cb5-216"><a href="#cb5-216" aria-hidden="true" tabindex="-1"></a>      </span>
+<span id="cb5-217"><a href="#cb5-217" aria-hidden="true" tabindex="-1"></a>      <span class="fu">abline</span>(<span class="at">h =</span> <span class="sc">-</span><span class="fu">log10</span>(<span class="fl">1e-5</span>), <span class="at">col =</span> <span class="dv">2</span>, <span class="at">lty =</span> <span class="dv">2</span>)</span>
+<span id="cb5-218"><a href="#cb5-218" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb5-219"><a href="#cb5-219" aria-hidden="true" tabindex="-1"></a><span class="fu">dev.off</span>()</span>
+<span id="cb5-220"><a href="#cb5-220" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb5-221"><a href="#cb5-221" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-222"><a href="#cb5-222" aria-hidden="true" tabindex="-1"></a>Open <span class="in">`Two-trait-overlay.pdf`</span> and look closely at **Chromosome 3 around 1,500,000 bp**. Notice that a major peak for salt tolerance sits right alongside an important signal for sugar utilisation.</span>
+<span id="cb5-223"><a href="#cb5-223" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-224"><a href="#cb5-224" aria-hidden="true" tabindex="-1"></a><span class="fu">### Haplotype conflict and recombination</span></span>
+<span id="cb5-225"><a href="#cb5-225" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-226"><a href="#cb5-226" aria-hidden="true" tabindex="-1"></a>When beneficial alleles for two different traits sit close together on the same chromosome, their evolutionary fate depends on **linkage disequilibrium** (which haplotype configuration exists in the population):</span>
+<span id="cb5-227"><a href="#cb5-227" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-228"><a href="#cb5-228" aria-hidden="true" tabindex="-1"></a><span class="ss">* </span>**Scenario A (Coupling / Same Haplotype):** Beneficial alleles for both traits sit on the same chromosome (<span class="in">`AB`</span>). Selection favours this haplotype, driving rapid joint adaptation.</span>
+<span id="cb5-229"><a href="#cb5-229" aria-hidden="true" tabindex="-1"></a><span class="ss">* </span>**Scenario B (Repulsion / Opposing Haplotypes):** The beneficial allele for salt tolerance (<span class="in">`A`</span>) is on one chromosome (<span class="in">`Ab`</span>), while the beneficial allele for sugar metabolism (<span class="in">`B`</span>) is on a different homolog (<span class="in">`aB`</span>).</span>
+<span id="cb5-230"><a href="#cb5-230" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-231"><a href="#cb5-231" aria-hidden="true" tabindex="-1"></a><span class="al">![](images/pombe2.jpg)</span>{width=90%}</span>
+<span id="cb5-232"><a href="#cb5-232" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-233"><a href="#cb5-233" aria-hidden="true" tabindex="-1"></a>**Figure 1. Beneficial alleles on one haplotype.** Both advantageous variants travel together.</span>
+<span id="cb5-234"><a href="#cb5-234" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-235"><a href="#cb5-235" aria-hidden="true" tabindex="-1"></a><span class="al">![](images/pombe3.jpg)</span>{width=90%}</span>
+<span id="cb5-236"><a href="#cb5-236" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-237"><a href="#cb5-237" aria-hidden="true" tabindex="-1"></a>**Figure 2. Beneficial alleles on opposing haplotypes.** Selection for one trait drags the suboptimal allele for the second trait along with it (Hill-Robertson interference / genetic trade-off) until recombination generates the <span class="in">`AB`</span> haplotype.</span>
+<span id="cb5-238"><a href="#cb5-238" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-239"><a href="#cb5-239" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip}</span>
+<span id="cb5-240"><a href="#cb5-240" aria-hidden="true" tabindex="-1"></a><span class="fu"># Discussion points: Haplotypes and trade-offs</span></span>
+<span id="cb5-241"><a href="#cb5-241" aria-hidden="true" tabindex="-1"></a><span class="ss">* </span>In Scenario B, how does tight physical linkage between the two loci slow down multi-trait adaptation?</span>
+<span id="cb5-242"><a href="#cb5-242" aria-hidden="true" tabindex="-1"></a><span class="ss">* </span>How does the local recombination rate ($r$) determine how quickly a population escapes this evolutionary constraint?</span>
+<span id="cb5-243"><a href="#cb5-243" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb5-244"><a href="#cb5-244" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-245"><a href="#cb5-245" aria-hidden="true" tabindex="-1"></a>{{&lt; pagebreak &gt;}}</span>
+<span id="cb5-246"><a href="#cb5-246" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-247"><a href="#cb5-247" aria-hidden="true" tabindex="-1"></a><span class="fu"># Summary: Key Takeaways</span></span>
+<span id="cb5-248"><a href="#cb5-248" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-249"><a href="#cb5-249" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>**Linkage vs. LD:** Physical linkage describes proximity on a chromosome, whereas LD measures non-random statistical association of alleles in a population.</span>
+<span id="cb5-250"><a href="#cb5-250" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>**Forces shaping LD:** Recombination decays LD over time, while small effective population size ($N_e$ / drift), selfing, population structure, and selective sweeps generate or maintain LD.</span>
+<span id="cb5-251"><a href="#cb5-251" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>**Polygenic architecture:** Most quantitative traits are governed by many variants with very small effect sizes ($&lt;5\%$ variance explained), meaning adaptation typically proceeds via subtle, polygenic allele frequency shifts rather than dramatic single-locus sweeps.</span>
+<span id="cb5-252"><a href="#cb5-252" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>**Haplotypes &amp; Trade-offs:** In the short term, selection acts on linked haplotypes. When beneficial alleles for different traits sit on opposing haplotypes, recombination is required to unite them and resolve evolutionary trade-offs.</span>
+<span id="cb5-253"><a href="#cb5-253" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-254"><a href="#cb5-254" aria-hidden="true" tabindex="-1"></a>{{&lt; pagebreak &gt;}}</span>
+<span id="cb5-255"><a href="#cb5-255" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-256"><a href="#cb5-256" aria-hidden="true" tabindex="-1"></a><span class="fu"># After the workshop: Exam-style questions</span></span>
+<span id="cb5-257"><a href="#cb5-257" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-258"><a href="#cb5-258" aria-hidden="true" tabindex="-1"></a>Exam questions often ask you to apply workshop principles to new species or evolutionary scenarios. Use these questions to test your understanding.</span>
+<span id="cb5-259"><a href="#cb5-259" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-260"><a href="#cb5-260" aria-hidden="true" tabindex="-1"></a><span class="fu">## Question 1 (10 points): Recombination and haplotype shuffling</span></span>
+<span id="cb5-261"><a href="#cb5-261" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-262"><a href="#cb5-262" aria-hidden="true" tabindex="-1"></a>While in the **"Chromosomes"** tab of <span class="in">`LDsim`</span>, adjust the recombination rate from low (e.g., $0.05$) to high (e.g., $0.45$) and step through the generations. How does increasing the recombination rate affect how quickly the original parental haplotypes ($AB$ and $ab$) break down into recombinant haplotypes ($Ab$ and $aB$)?</span>
+<span id="cb5-263"><a href="#cb5-263" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-264"><a href="#cb5-264" aria-hidden="true" tabindex="-1"></a>**Answer:** Increasing the recombination rate ($r$) significantly accelerates how quickly parental haplotypes ($AB$ and $ab$) break down into recombinant haplotypes ($Ab$ and $aB$). At a low recombination rate ($0.05$), parental haplotypes persist for many generations because crossing over between the two loci is rare. At a high recombination rate ($0.45$), frequent crossing over rapidly shuffles the alleles, bringing all four haplotypes ($AB$, $ab$, $Ab$, $aB$) toward equal equilibrium frequencies ($0.25$ each) within just a few generations.</span>
+<span id="cb5-265"><a href="#cb5-265" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-266"><a href="#cb5-266" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb5-267"><a href="#cb5-267" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-268"><a href="#cb5-268" aria-hidden="true" tabindex="-1"></a><span class="fu">## Question 2 (10 points): Recombination and linkage disequilibrium decay</span></span>
+<span id="cb5-269"><a href="#cb5-269" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-270"><a href="#cb5-270" aria-hidden="true" tabindex="-1"></a>Using the **"Frequency tables"** tab in <span class="in">`LDsim`</span>, advance through several generations at high and low recombination rates as before. How quickly does LD ($D$) change across generations at high versus low recombination, and what happens to the individual allele frequencies?</span>
+<span id="cb5-271"><a href="#cb5-271" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-272"><a href="#cb5-272" aria-hidden="true" tabindex="-1"></a>**Answer:** At a high recombination rate ($0.45$), linkage disequilibrium ($D$) drops sharply each generation, decaying by nearly half per generation ($D_{t+1} = (1 - r)D_t$) and reaching near-zero equilibrium very quickly. At a low recombination rate ($0.05$), LD decays much more slowly, remaining elevated across many generations because the alleles stay physically linked on the same parental chromosomes. Throughout both runs, the individual single-locus allele frequencies ($p_A, p_a, p_B, p_b$) remain constant because recombination shuffles haplotypes without changing allele frequencies.</span>
+<span id="cb5-273"><a href="#cb5-273" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-274"><a href="#cb5-274" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb5-275"><a href="#cb5-275" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-276"><a href="#cb5-276" aria-hidden="true" tabindex="-1"></a><span class="fu">## Question 3 (10 points): Population size ($N_e$) and genetic drift on LD</span></span>
+<span id="cb5-277"><a href="#cb5-277" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-278"><a href="#cb5-278" aria-hidden="true" tabindex="-1"></a>In the **"Change Over Time"** tab of <span class="in">`LDsim`</span>, set the number of generations to maximum, and compare simulations run at maximum population size versus very small population sizes (keeping recombination rate constant). How does population size affect LD decay?</span>
+<span id="cb5-279"><a href="#cb5-279" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-280"><a href="#cb5-280" aria-hidden="true" tabindex="-1"></a>**Answer:** At maximum population size, genetic drift is negligible, so the simulated LD trajectory closely tracks the smooth deterministic decay curve predicted by the recombination rate alone. At small population sizes, genetic drift introduces strong random sampling error each generation—causing the simulated LD line to fluctuate erratically, diverge from the theoretical expectation, and often stay artificially elevated (or collapse to zero prematurely if one of the alleles randomly drifts to fixation).</span>
+<span id="cb5-281"><a href="#cb5-281" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-282"><a href="#cb5-282" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb5-283"><a href="#cb5-283" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-284"><a href="#cb5-284" aria-hidden="true" tabindex="-1"></a><span class="fu">## Question 4 (10 points): Polygenic traits and Neutral Theory</span></span>
+<span id="cb5-285"><a href="#cb5-285" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-286"><a href="#cb5-286" aria-hidden="true" tabindex="-1"></a>a) **Define** the difference between a simple (single-gene) trait and a quantitative (polygenic) trait. (2 points)</span>
+<span id="cb5-287"><a href="#cb5-287" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-288"><a href="#cb5-288" aria-hidden="true" tabindex="-1"></a>**Answer:** A simple (single-gene) trait is controlled by variation at a single locus, producing discrete phenotypes (e.g., Mendel's pea colour). A quantitative trait is influenced by many loci across the genome—often interacting with the environment—each contributing a small effect to produce a continuous distribution of phenotypes.</span>
+<span id="cb5-289"><a href="#cb5-289" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-290"><a href="#cb5-290" aria-hidden="true" tabindex="-1"></a>b) The histogram of SNP effect sizes in our case study is heavily skewed toward zero. Using the **Neutral Theory of Molecular Evolution**, **explain** why most genetic variants in a population have little or no effect on traits or fitness. (4 points)</span>
+<span id="cb5-291"><a href="#cb5-291" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-292"><a href="#cb5-292" aria-hidden="true" tabindex="-1"></a>**Answer:** Neutral Theory states that most genetic variation persisting within a population is selectively neutral or nearly neutral. At the molecular level, synonymous substitutions do not alter amino acid sequences, and many non-coding or conservative amino acid changes have negligible functional impact. Furthermore, purifying selection efficiently removes strongly deleterious mutations, while rare strongly beneficial mutations sweep quickly to fixation—leaving mostly neutral or tiny-effect variants segregating in the population.</span>
+<span id="cb5-293"><a href="#cb5-293" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-294"><a href="#cb5-294" aria-hidden="true" tabindex="-1"></a>c) **Explain** why adaptation in a highly polygenic trait rarely produces classic hard selective sweeps across the genome. (4 points)</span>
+<span id="cb5-295"><a href="#cb5-295" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-296"><a href="#cb5-296" aria-hidden="true" tabindex="-1"></a>**Answer:** A hard selective sweep requires strong positive selection ($s$) driving a single beneficial mutation rapidly to fixation. In a polygenic trait controlled by hundreds of small-effect loci, each individual allele contributes only a tiny fraction to fitness, so selection on any single locus is very weak. Instead of one allele sweeping to fixation, the population adapts via small, simultaneous shifts in allele frequencies across many loci (**polygenic adaptation**), leaving minimal sweep signatures in local diversity or LD.</span>
+<span id="cb5-297"><a href="#cb5-297" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-298"><a href="#cb5-298" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb5-299"><a href="#cb5-299" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-300"><a href="#cb5-300" aria-hidden="true" tabindex="-1"></a><span class="fu">## Question 5 (10 points): Linked variants and evolutionary trade-offs</span></span>
+<span id="cb5-301"><a href="#cb5-301" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-302"><a href="#cb5-302" aria-hidden="true" tabindex="-1"></a>In our two-trait overlay, association peaks for salt tolerance and sugar utilisation sat close together on Chromosome 3.</span>
+<span id="cb5-303"><a href="#cb5-303" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-304"><a href="#cb5-304" aria-hidden="true" tabindex="-1"></a>a) **Describe** what an overlapping or adjacent peak for two traits suggests about their genetic basis. (3 points)</span>
+<span id="cb5-305"><a href="#cb5-305" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-306"><a href="#cb5-306" aria-hidden="true" tabindex="-1"></a>**Answer:** It suggests either **pleiotropy** (a single causal gene or mutation affects both salt tolerance and sugar metabolism simultaneously) or tight **physical linkage** (two distinct genes influencing each trait separately sit very close together on the same chromosome and are inherited in LD).</span>
+<span id="cb5-307"><a href="#cb5-307" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-308"><a href="#cb5-308" aria-hidden="true" tabindex="-1"></a>b) **Explain** how recombination resolves an evolutionary conflict when beneficial alleles for two traits initially arise on opposing haplotypes (<span class="in">`Ab`</span> and <span class="in">`aB`</span>). (4 points)</span>
+<span id="cb5-309"><a href="#cb5-309" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-310"><a href="#cb5-310" aria-hidden="true" tabindex="-1"></a>**Answer:** When beneficial alleles sit on opposing haplotypes, selection for one trait inevitably increases the frequency of the less-fit allele for the second trait (creating a genetic trade-off). Meiotic recombination between homologous chromosomes can cross over between the two loci, generating a new recombinant haplotype (<span class="in">`AB`</span>) that carries both beneficial alleles together. Positive selection can then increase the frequency of this optimal haplotype, resolving the conflict.</span>
+<span id="cb5-311"><a href="#cb5-311" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-312"><a href="#cb5-312" aria-hidden="true" tabindex="-1"></a>c) **Predict** how the resolution of this conflict would differ if the two loci were located inside a chromosomal inversion. (3 points)</span>
+<span id="cb5-313"><a href="#cb5-313" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-314"><a href="#cb5-314" aria-hidden="true" tabindex="-1"></a>**Answer:** Chromosomal inversions strongly suppress effective recombination in heterozygotes because crossover products within the inverted region often produce unbalanced, inviable gametes. Consequently, the opposing haplotypes (<span class="in">`Ab`</span> and <span class="in">`aB`</span>) would remain locked in strong LD, severely delaying or preventing the creation of the optimal <span class="in">`AB`</span> haplotype.</span>
+</code><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></pre></div>
+</div></div></div></div></div>
+</div> <!-- /content -->
+
+
+
+</body></html>

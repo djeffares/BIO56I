@@ -1,0 +1,306 @@
+---
+title: "BIO00056I Workshop: Linkage, LD, and Polygenic Evolution"
+author: Daniel Jeffares
+date: last-modified
+format:
+    html:
+        code-copy: true
+        code-tools: true
+        code-link: true
+        toc: true
+        number-sections: true
+        toc-location: right
+        toc-depth: 2
+        highlight-style: github
+    pdf:
+      toc: true
+      number-sections: true
+      colorlinks: true
+editor: source
+---
+
+# Learning objectives
+
+1. Distinguish between physical linkage and linkage disequilibrium (LD), and understand how evolutionary forces shape LD decay.
+2. Understand the genetic architecture of quantitative traits (many loci of small effect) and how this alters our perspective on adaptation and selective sweeps.
+3. Explore how haplotypes and linkage create evolutionary constraints or trade-offs when selection acts on multiple traits simultaneously.
+
+---
+
+# Part 1: Understanding Linkage and Linkage Disequilibrium
+
+## Concepts from the lectures
+
+Before running the simulation, let's recap two closely related concepts that are fundamental to population genomics and evolutionary genetics:
+
+* **Physical Linkage** refers to the physical co-localization of two or more loci on the same chromosome. Loci that sit close together physically are less likely to be separated by crossing over during meiosis.
+* **Linkage Disequilibrium (LD)** is a population-level statistical measure: the non-random association of alleles at different loci across a population. Two loci are in LD when certain combinations of alleles (haplotypes) occur more or less frequently than expected by chance given their individual allele frequencies.
+
+While physical linkage often causes LD, the two are not identical—loci on *different* chromosomes can transiently be in LD (for example, right after two distinct populations mix), and loci on the *same* chromosome can reach linkage equilibrium if enough generations of recombination pass.
+
+### LD Decay and the Forces Governing It
+
+Over time, meiotic recombination shuffles alleles between homologous chromosomes, breaking down parental haplotypes and causing **LD decay** toward zero. However, the speed and pattern of LD decay across a genome depend on several evolutionary and demographic factors:
+
+* **Recombination rate ($r$):** Higher recombination rates break down allele associations rapidly; low recombination regions (such as inversions or centromeres) preserve long haplotypes.
+* **Effective population size ($N_e$):** In small populations, random **genetic drift** generates sampling noise that creates new, random allele associations, keeping LD artificially elevated and erratic compared to large populations.
+* **Mating system:** Self-fertilizing or predominantly asexual species have far lower effective recombination than obligate outcrossers, leading to extensive, genome-wide LD.
+* **Natural selection:** During a **selective sweep**, positive selection drives a beneficial mutation to high frequency so quickly that adjacent neutral variants hitchhike along with it, creating a localized region of elevated LD and Extended Haplotype Homozygosity (EHH).
+* **Population structure & admixture:** Mixing between genetically differentiated subpopulations creates statistical LD across the genome until random mating and recombination break those associations down.
+
+::: {.callout-note}
+# Key Glossary
+* **Haplotype:** A set of genetic variants along a single chromosome that tend to be inherited together.
+* **Linkage Disequilibrium (LD):** Non-random association of alleles at two or more loci in a population.
+* **Selective sweep:** Rapid increase in frequency of a beneficial allele, reducing nearby genetic variation and increasing local LD via genetic hitchhiking.
+* **Polygenic trait:** A quantitative phenotype influenced by genetic variation across many loci, each typically contributing a small effect.
+:::
+
+## Simulating LD in R (`LDsim`)
+
+To see how recombination rate and population size govern haplotype shuffling and LD decay in real time, we will use an interactive Shiny app called `LDsim`.
+
+In RStudio, run the following code to install the required packages into a personal library and launch `LDsim`:
+
+```{r}
+#| eval: false
+
+# 1. Create a writable personal library folder and add it to R's library search path
+user_lib <- path.expand("~/R_libs")
+if (!dir.exists(user_lib)) {
+  dir.create(user_lib, recursive = TRUE)
+}
+.libPaths(c(user_lib, .libPaths()))
+
+# 2. Install any missing packages into that writable folder
+pkgs <- c("plyr", "ggplot2", "shiny", "cowplot", "reshape")
+dl_pkgs <- subset(pkgs, !pkgs %in% rownames(installed.packages(lib.loc = user_lib)))
+if (length(dl_pkgs) != 0) {
+  install.packages(dl_pkgs, lib = user_lib, repos = "https://cloud.r-project.org")
+}
+
+# 3. Load shiny from the writable folder and launch LDsim
+library(shiny, lib.loc = user_lib)
+runGitHub(username = "cjbattey", repo = "LDsim")
+```
+
+::: {.callout-tip}
+# Tasks in `LDsim`
+As you explore the app tabs, test the following scenarios (you will answer formal questions on these at the end of the workshop):
+
+1. **Chromosomes tab:** Compare a low recombination rate ($r = 0.05$) against a high recombination rate ($r = 0.45$) over several generations. Watch how quickly parental haplotypes ($AB$ and $ab$) break down into recombinant haplotypes ($Ab$ and $aB$).
+2. **Frequency tables tab:** Observe how the linkage disequilibrium statistic ($D$) decays across generations under high vs. low recombination, while single-locus allele frequencies remain unchanged.
+3. **Change Over Time tab:** Set generations to maximum and compare LD decay curves at maximum population size ($N$) versus very small population sizes. Notice how genetic drift causes simulated LD to deviate from deterministic expectations.
+:::
+
+{{< pagebreak >}}
+
+# Part 2: Selection on Traits with Small Effect Sizes
+
+## Polygenic Architecture and Evolution
+
+In the lectures, we saw that continuous, quantitative traits are controlled by many genes interacting with the environment ($V_P = V_G + V_E + V_{G\times E}$). Unlike simple Mendelian traits driven by single mutations of large effect, complex traits have a **polygenic architecture**: hundreds or thousands of genetic variants contribute to trait variation, each explaining only a tiny fraction of the phenotype.
+
+This aligns with the **Neutral Theory of Molecular Evolution** and the Distribution of Fitness Effects (DFE): most mutations in a population are neutral or nearly neutral, while mutations with large phenotypic or fitness effects are rare.
+
+::: {.callout-important}
+# How polygenic architecture changes evolution
+Because most quantitative traits are controlled by many variants of very small effect:
+
+* **Adaptation is gradual:** Selection shifts allele frequencies subtly across many loci simultaneously (**polygenic adaptation**).
+* **Hard selective sweeps are rare:** Because no single variant confers a massive fitness advantage on its own, individual alleles rarely sweep rapidly to fixation.
+* **Haplotypes matter in the short term:** Selection acts on combinations of alleles carried together on haplotypes until recombination breaks them apart.
+:::
+
+## Empirical Case Study: Variant Effect Sizes in Nature
+
+To see what polygenic effect sizes look like in real genomic data, we will examine genome-wide association (GWAS) summary statistics from a panel of 160 natural strains of the fission yeast *Schizosaccharomyces pombe* (a haploid eukaryote with 3 chromosomes and a compact 12 Mb genome).
+
+Rather than focusing on the mechanics of GWAS mapping itself, our goal here is to inspect **how large variant effects actually are** across a genome and **what happens when variants affecting two different traits sit near each other on a chromosome**.
+
+We will look at data for two ecologically relevant traits:
+
+1. **Salt tolerance (`salt`):** Growth rate in 400 mM NaCl (relevant to coastal or high-salinity fruit environments).
+2. **Sugar utilisation (`gluc`):** Glucose and fructose consumption in grape must (relevant to fermentation environments).
+
+### Loading the dataset
+
+Clear your workspace and load the summary statistics in R:
+
+```{r}
+#| echo: true
+#| warning: false
+#| eval: false
+
+# Clear previous data
+rm(list = ls())
+
+# Load the GWAS summary data frames (gluc, heat, rich, salt)
+load(url("http://www-users.york.ac.uk/~dj757/BIO00056I/data/gwas-data.Rda"))
+
+# Inspect the structure of the salt dataset
+head(salt)
+summary(salt)
+```
+
+Each row represents a single nucleotide polymorphism (SNP) across the genome:
+
+* `Chr` & `BP`: Chromosome number (1–3) and base-pair position.
+* `Wald_P`: P-value testing statistical association between the SNP and the trait.
+* `Effect_size`: Estimated proportion of phenotypic variance explained by that SNP.
+
+### Visualizing genome-wide associations and effect sizes
+
+First, let's plot the association strength ($-\log_{10}(P)$) across all three chromosomes for salt tolerance (a Manhattan plot), followed by a histogram of the SNP effect sizes:
+
+```{r}
+#| echo: true
+#| warning: false
+#| eval: false
+
+# Set plotting parameters proportional to chromosome lengths
+layout(matrix(c(1:3), 1, 3, byrow = TRUE), widths = c(5579133, 4539804, 2452883))
+par(bty = "l", cex = 0.8, mar = c(2, 2, 2, 0) + 2)
+
+for (j in 1:3){
+      temp <- subset(salt, Chr == j)
+      plot(temp$BP, -log10(temp$Wald_P),
+           main = paste("Chr", j), ylim = c(1, 10),
+           xlab = "Position (bp)", ylab = "-log10(P)")
+      abline(h = -log10(1e-5), col = 2, lty = 2)
+}
+
+# Reset layout and plot the distribution of SNP effect sizes
+par(mfrow = c(1, 1))
+hist(salt$Effect_size, breaks = 30, 
+     main = "Distribution of SNP Effect Sizes (Salt Tolerance)",
+     xlab = "Effect Size (Proportion of Variance Explained)")
+```
+
+::: {.callout-tip}
+# Discussion points: Effect sizes and polygenic selection
+* Look at the histogram of `Effect_size`. Almost all SNPs have effect sizes well below `0.05` (explaining $<5\%$ of trait variance). How does this match expectations from Neutral Theory?
+* If a population experiences sudden selection for higher salt tolerance, why would you expect subtle allele frequency shifts across many loci rather than a single classic selective sweep?
+:::
+
+### When linked variants affect two traits
+
+Organisms rarely adapt to one environmental variable in isolation—for example, yeast growing on fruit near the coast may face both high salinity and high sugar concentrations simultaneously.
+
+Let's overlay the association signals for **salt tolerance** (black circles) and **glucose/fructose utilisation** (red crosses) across the three chromosomes to see if variants influencing different traits are physically linked:
+
+```{r}
+#| echo: true
+#| warning: false
+#| eval: false
+
+pdf("Two-trait-overlay.pdf", width = 12, height = 5)
+layout(matrix(c(1:3), 1, 3, byrow = TRUE), widths = c(5579133, 4539804, 2452883))
+par(bty = "l", cex = 0.8, mar = c(2, 2, 2, 0) + 2)
+
+for (j in 1:3){
+      temp <- subset(salt, Chr == j)
+      plot(temp$BP, -log10(temp$Wald_P), main = paste("Chr", j),
+           ylim = c(1, 10), xlab = "Position (bp)", ylab = "-log10(P)")
+      
+      temp2 <- subset(gluc, Chr == j)
+      points(temp2$BP, -log10(temp2$Wald_P), col = 2, pch = 3)
+      
+      abline(h = -log10(1e-5), col = 2, lty = 2)
+}
+dev.off()
+```
+
+Open `Two-trait-overlay.pdf` and look closely at **Chromosome 3 around 1,500,000 bp**. Notice that a major peak for salt tolerance sits right alongside an important signal for sugar utilisation.
+
+### Haplotype conflict and recombination
+
+When beneficial alleles for two different traits sit close together on the same chromosome, their evolutionary fate depends on **linkage disequilibrium** (which haplotype configuration exists in the population):
+
+* **Scenario A (Coupling / Same Haplotype):** Beneficial alleles for both traits sit on the same chromosome (`AB`). Selection favours this haplotype, driving rapid joint adaptation.
+* **Scenario B (Repulsion / Opposing Haplotypes):** The beneficial allele for salt tolerance (`A`) is on one chromosome (`Ab`), while the beneficial allele for sugar metabolism (`B`) is on a different homolog (`aB`).
+
+![](images/pombe2.jpg){width=90%}
+
+**Figure 1. Beneficial alleles on one haplotype.** Both advantageous variants travel together.
+
+![](images/pombe3.jpg){width=90%}
+
+**Figure 2. Beneficial alleles on opposing haplotypes.** Selection for one trait drags the suboptimal allele for the second trait along with it (Hill-Robertson interference / genetic trade-off) until recombination generates the `AB` haplotype.
+
+::: {.callout-tip}
+# Discussion points: Haplotypes and trade-offs
+* In Scenario B, how does tight physical linkage between the two loci slow down multi-trait adaptation?
+* How does the local recombination rate ($r$) determine how quickly a population escapes this evolutionary constraint?
+:::
+
+{{< pagebreak >}}
+
+# Summary: Key Takeaways
+
+1. **Linkage vs. LD:** Physical linkage describes proximity on a chromosome, whereas LD measures non-random statistical association of alleles in a population.
+2. **Forces shaping LD:** Recombination decays LD over time, while small effective population size ($N_e$ / drift), selfing, population structure, and selective sweeps generate or maintain LD.
+3. **Polygenic architecture:** Most quantitative traits are governed by many variants with very small effect sizes ($<5\%$ variance explained), meaning adaptation typically proceeds via subtle, polygenic allele frequency shifts rather than dramatic single-locus sweeps.
+4. **Haplotypes & Trade-offs:** In the short term, selection acts on linked haplotypes. When beneficial alleles for different traits sit on opposing haplotypes, recombination is required to unite them and resolve evolutionary trade-offs.
+
+{{< pagebreak >}}
+
+# After the workshop: Exam-style questions
+
+Exam questions often ask you to apply workshop principles to new species or evolutionary scenarios. Use these questions to test your understanding.
+
+## Question 1 (10 points): Recombination and haplotype shuffling
+
+While in the **"Chromosomes"** tab of `LDsim`, adjust the recombination rate from low (e.g., $0.05$) to high (e.g., $0.45$) and step through the generations. How does increasing the recombination rate affect how quickly the original parental haplotypes ($AB$ and $ab$) break down into recombinant haplotypes ($Ab$ and $aB$)?
+
+**Answer:** Increasing the recombination rate ($r$) significantly accelerates how quickly parental haplotypes ($AB$ and $ab$) break down into recombinant haplotypes ($Ab$ and $aB$). At a low recombination rate ($0.05$), parental haplotypes persist for many generations because crossing over between the two loci is rare. At a high recombination rate ($0.45$), frequent crossing over rapidly shuffles the alleles, bringing all four haplotypes ($AB$, $ab$, $Ab$, $aB$) toward equal equilibrium frequencies ($0.25$ each) within just a few generations.
+
+---
+
+## Question 2 (10 points): Recombination and linkage disequilibrium decay
+
+Using the **"Frequency tables"** tab in `LDsim`, advance through several generations at high and low recombination rates as before. How quickly does LD ($D$) change across generations at high versus low recombination, and what happens to the individual allele frequencies?
+
+**Answer:** At a high recombination rate ($0.45$), linkage disequilibrium ($D$) drops sharply each generation, decaying by nearly half per generation ($D_{t+1} = (1 - r)D_t$) and reaching near-zero equilibrium very quickly. At a low recombination rate ($0.05$), LD decays much more slowly, remaining elevated across many generations because the alleles stay physically linked on the same parental chromosomes. Throughout both runs, the individual single-locus allele frequencies ($p_A, p_a, p_B, p_b$) remain constant because recombination shuffles haplotypes without changing allele frequencies.
+
+---
+
+## Question 3 (10 points): Population size ($N_e$) and genetic drift on LD
+
+In the **"Change Over Time"** tab of `LDsim`, set the number of generations to maximum, and compare simulations run at maximum population size versus very small population sizes (keeping recombination rate constant). How does population size affect LD decay?
+
+**Answer:** At maximum population size, genetic drift is negligible, so the simulated LD trajectory closely tracks the smooth deterministic decay curve predicted by the recombination rate alone. At small population sizes, genetic drift introduces strong random sampling error each generation—causing the simulated LD line to fluctuate erratically, diverge from the theoretical expectation, and often stay artificially elevated (or collapse to zero prematurely if one of the alleles randomly drifts to fixation).
+
+---
+
+## Question 4 (10 points): Polygenic traits and Neutral Theory
+
+a) **Define** the difference between a simple (single-gene) trait and a quantitative (polygenic) trait. (2 points)
+
+**Answer:** A simple (single-gene) trait is controlled by variation at a single locus, producing discrete phenotypes (e.g., Mendel's pea colour). A quantitative trait is influenced by many loci across the genome—often interacting with the environment—each contributing a small effect to produce a continuous distribution of phenotypes.
+
+b) The histogram of SNP effect sizes in our case study is heavily skewed toward zero. Using the **Neutral Theory of Molecular Evolution**, **explain** why most genetic variants in a population have little or no effect on traits or fitness. (4 points)
+
+**Answer:** Neutral Theory states that most genetic variation persisting within a population is selectively neutral or nearly neutral. At the molecular level, synonymous substitutions do not alter amino acid sequences, and many non-coding or conservative amino acid changes have negligible functional impact. Furthermore, purifying selection efficiently removes strongly deleterious mutations, while rare strongly beneficial mutations sweep quickly to fixation—leaving mostly neutral or tiny-effect variants segregating in the population.
+
+c) **Explain** why adaptation in a highly polygenic trait rarely produces classic hard selective sweeps across the genome. (4 points)
+
+**Answer:** A hard selective sweep requires strong positive selection ($s$) driving a single beneficial mutation rapidly to fixation. In a polygenic trait controlled by hundreds of small-effect loci, each individual allele contributes only a tiny fraction to fitness, so selection on any single locus is very weak. Instead of one allele sweeping to fixation, the population adapts via small, simultaneous shifts in allele frequencies across many loci (**polygenic adaptation**), leaving minimal sweep signatures in local diversity or LD.
+
+---
+
+## Question 5 (10 points): Linked variants and evolutionary trade-offs
+
+In our two-trait overlay, association peaks for salt tolerance and sugar utilisation sat close together on Chromosome 3.
+
+a) **Describe** what an overlapping or adjacent peak for two traits suggests about their genetic basis. (3 points)
+
+**Answer:** It suggests either **pleiotropy** (a single causal gene or mutation affects both salt tolerance and sugar metabolism simultaneously) or tight **physical linkage** (two distinct genes influencing each trait separately sit very close together on the same chromosome and are inherited in LD).
+
+b) **Explain** how recombination resolves an evolutionary conflict when beneficial alleles for two traits initially arise on opposing haplotypes (`Ab` and `aB`). (4 points)
+
+**Answer:** When beneficial alleles sit on opposing haplotypes, selection for one trait inevitably increases the frequency of the less-fit allele for the second trait (creating a genetic trade-off). Meiotic recombination between homologous chromosomes can cross over between the two loci, generating a new recombinant haplotype (`AB`) that carries both beneficial alleles together. Positive selection can then increase the frequency of this optimal haplotype, resolving the conflict.
+
+c) **Predict** how the resolution of this conflict would differ if the two loci were located inside a chromosomal inversion. (3 points)
+
+**Answer:** Chromosomal inversions strongly suppress effective recombination in heterozygotes because crossover products within the inverted region often produce unbalanced, inviable gametes. Consequently, the opposing haplotypes (`Ab` and `aB`) would remain locked in strong LD, severely delaying or preventing the creation of the optimal `AB` haplotype.
