@@ -257,19 +257,19 @@ While in the **"Chromosomes"** tab of `LDsim`, adjust the recombination rate fro
 
 ---
 
-## Question 2 (10 points): Recombination and linkage disequilibrium decay
+## Question 2 (4 points): Recombination and linkage disequilibrium decay
 
-Using the **"Frequency tables"** tab in `LDsim`, advance through several generations at high and low recombination rates as before. How quickly does LD ($D$) change across generations at high versus low recombination, and what happens to the individual allele frequencies?
+Using the **"Frequency tables"** tab in `LDsim`, advance through several generations at high and low recombination rates as before. How quickly does LD ($D$) change across generations at high versus low recombination (4 points), and what happens to the individual allele frequencies (2 points)?
 
-**Answer:** At a high recombination rate ($0.45$), linkage disequilibrium ($D$) drops sharply each generation, decaying by nearly half per generation ($D_{t+1} = (1 - r)D_t$) and reaching near-zero equilibrium very quickly. At a low recombination rate ($0.05$), LD decays much more slowly, remaining elevated across many generations because the alleles stay physically linked on the same parental chromosomes. Throughout both runs, the individual single-locus allele frequencies ($p_A, p_a, p_B, p_b$) remain constant because recombination shuffles haplotypes without changing allele frequencies.
+**Answer:** At a high recombination rate ($0.45$), linkage disequilibrium ($D$) drops sharply each generation, decaying by nearly half per generation ($D_{t+1} = (1 - r)D_t$) and reaching near-zero equilibrium very quickly (2 points). At a low recombination rate ($0.05$), LD decays much more slowly, remaining elevated across many generations because the alleles stay physically linked on the same parental chromosomes (2 points). Throughout both runs, the individual single-locus allele frequencies ($p_A, p_a, p_B, p_b$) remain constant because recombination shuffles haplotypes without changing allele frequencies (2 points).
 
 ---
 
 ## Question 3 (10 points): Population size ($N_e$) and genetic drift on LD
 
-In the **"Change Over Time"** tab of `LDsim`, set the number of generations to maximum, and compare simulations run at maximum population size versus very small population sizes (keeping recombination rate constant). How does population size affect LD decay?
+In the **"Change Over Time"** tab of `LDsim`, set the number of generations to maximum, and compare simulations run at maximum population size versus very small population sizes (keeping recombination rate constant). How does population size affect LD decay? Why are the LD decay curves so different (2 points)?
 
-**Answer:** At maximum population size, genetic drift is negligible, so the simulated LD trajectory closely tracks the smooth deterministic decay curve predicted by the recombination rate alone. At small population sizes, genetic drift introduces strong random sampling error each generation—causing the simulated LD line to fluctuate erratically, diverge from the theoretical expectation, and often stay artificially elevated (or collapse to zero prematurely if one of the alleles randomly drifts to fixation).
+**Answer:** At maximum population size, genetic drift is negligible, so the simulated LD trajectory closely tracks the smooth deterministic decay curve predicted by the recombination rate alone (2 points). At small population sizes, genetic drift introduces strong random sampling error each generation—causing the simulated LD line to fluctuate erratically, diverge from the theoretical expectation, and often stay artificially elevated (or collapse to zero prematurely if one of the alleles randomly drifts to fixation) (2 points). The LD decay curves are so different because of the random sampling errors are more important with low $N_e$.
 
 ---
 
@@ -304,3 +304,5 @@ b) **Explain** how recombination resolves an evolutionary conflict when benefici
 c) **Predict** how the resolution of this conflict would differ if the two loci were located inside a chromosomal inversion. (3 points)
 
 **Answer:** Chromosomal inversions strongly suppress effective recombination in heterozygotes because crossover products within the inverted region often produce unbalanced, inviable gametes. Consequently, the opposing haplotypes (`Ab` and `aB`) would remain locked in strong LD, severely delaying or preventing the creation of the optimal `AB` haplotype.
+
+
