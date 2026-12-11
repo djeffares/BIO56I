@@ -74,15 +74,24 @@ if (!dir.exists(user_lib)) {
 .libPaths(c(user_lib, .libPaths()))
 
 # 2. Install any missing packages into that writable folder
-pkgs <- c("plyr", "ggplot2", "shiny", "cowplot", "reshape")
+pkgs <- c("plyr", "ggplot2", "shiny", "cowplot", "reshape", "memoise")
 dl_pkgs <- subset(pkgs, !pkgs %in% rownames(installed.packages(lib.loc = user_lib)))
-if (length(dl_pkgs) != 0) {
-  install.packages(dl_pkgs, lib = user_lib, repos = "https://cloud.r-project.org")
+if (length(dl_pkgs) > 0) {
+  install.packages(
+    dl_pkgs,
+    lib = user_lib,
+    repos = "https://cloud.r-project.org",
+    type = "binary"
+  )
 }
 
 # 3. Load shiny from the writable folder and launch LDsim
 library(shiny, lib.loc = user_lib)
 runGitHub(username = "cjbattey", repo = "LDsim")
+
+
+
+
 ```
 
 ::: {.callout-tip}
