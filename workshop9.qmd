@@ -1,5 +1,5 @@
 ---
-title: "BIO00056I Workshop: Linkage, LD, and Polygenic Evolution"
+title: "BIO00056I Workshop: Linkage, LD and Polygenic Evolution"
 author: Daniel Jeffares
 date: last-modified
 format:
@@ -150,7 +150,7 @@ Then run this code to load the file:
 # Clear previous data
 rm(list = ls())
 
-
+#now load the data
 load(url("https://djeffares.github.io/BIO56I/data/gwas-data.Rda"))
 
 # Inspect the structure of the salt dataset
