@@ -150,6 +150,7 @@ Then run this code to load the file:
 # Clear previous data
 rm(list = ls())
 
+
 load(url("https://djeffares.github.io/BIO56I/data/gwas-data.Rda"))
 
 # Inspect the structure of the salt dataset

@@ -1,14 +1,11 @@
 .Rproj.user
 .Rhistory
-.RData
 .Ruserdata
 *.docx
 *.zip
 *.pptx
-*.Rda
 *potx
 *.dotx
 /.quarto/
 .DS_Store
-
 .posit/assistant
