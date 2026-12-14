@@ -135,7 +135,12 @@ We will look at data for two ecologically relevant traits:
 
 ### Loading the dataset
 
-Clear your workspace and load the summary statistics in R:
+First, download the file file gwas-data.Rda [from here](
+https://drive.google.com/file/d/1imOMEqeQLpwiyZvkFBA3MQRx5eZR1bza/view?usp=sharing). 
+
+Be careful to take note of where you download it to.
+
+Then run this code to load the file:
 
 ```{r}
 #| echo: true
@@ -145,8 +150,7 @@ Clear your workspace and load the summary statistics in R:
 # Clear previous data
 rm(list = ls())
 
-# Load the GWAS summary data frames (gluc, heat, rich, salt)
-load(url("http://www-users.york.ac.uk/~dj757/BIO00056I/data/gwas-data.Rda"))
+load(url("https://djeffares.github.io/BIO56I/data/gwas-data.Rda"))
 
 # Inspect the structure of the salt dataset
 head(salt)

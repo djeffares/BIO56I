@@ -1,6 +1,8 @@
 project:
   type: website
   output-dir: docs
+  resources:
+    - data/gwas-data.Rda
 
 website:
   title: "BIO00056I"
@@ -8,29 +10,21 @@ website:
     left:
       - href: index.qmd
         text: "BIO00056I"
-        
       - href: workshop5.qmd
         text: "workshop 5"
-
       - href: workshop6.qmd
         text: "workshop 6"
-
       - href: workshop7.qmd
         text: "workshop 7"
-        
       - href: workshop9.qmd
         text: "workshop 9"
-
       - href: worksheet10.qmd
         text: "worksheet 10"
-
       - href: worksheet11.qmd
         text: "worksheet 11"
-        
       - href: worksheet12.qmd
         text: "worksheet 12"
-
-      - href: module-summary
+      - href: module-summary.qmd
         text: "module summary"
 
 format:
@@ -38,4 +32,3 @@ format:
     theme: default
     css: styles.css
     toc: true
-    
