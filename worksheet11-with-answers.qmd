@@ -2,7 +2,6 @@
 title: "BIO00056I"
 subtitle: "Directed study 11 (worksheet): Population genomics"
 
-
 author: Daniel Jeffares
 date: last-modified
 format:
